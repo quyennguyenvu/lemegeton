@@ -111,7 +111,8 @@ details[open] summary { margin-bottom: 12px; }
 
 /* support */
 .support { display: grid; grid-template-columns: 180px 1fr; gap: 28px; align-items: center; }
-.support img, .support-card img { display: block; width: 180px; border-radius: 12px; }
+/* White padding keeps the QR's quiet zone on a dark background, so it still scans. */
+.support img, .support-card img { display: block; width: 180px; height: auto; padding: 10px; background: #ffffff; border-radius: 12px; }
 .support dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; margin: 12px 0 0; }
 .support dt { color: var(--text-2); }
 .support dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }

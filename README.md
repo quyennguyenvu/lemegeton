@@ -12,7 +12,7 @@ The site for [Goetia](https://github.com/quyennguyenvu/goetia), [Agares](https:/
 
 ## Edit
 
-- Tip QR: replace `assets/vietqr.png` (currently a "no image" placeholder); all four pages use it. Fill in the bank fields in the `#support` section of `index.html`.
+- Tip QR: `assets/vietqr.png`, used by all four pages. The bank name, holder and number are in the `#support` section of `index.html`.
 - Once builds are notarized, delete the `#first-launch` section from `index.html` and the "Apple could not verify" `<details>` from each app page's Install section.
 - App pages are written for the site, not copied from the READMEs. When an app gains a feature worth showing, add a feature row or a chip to its page.
 
