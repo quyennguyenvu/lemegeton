@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemegeton</title>
+<meta name="description" content="Goetia, Agares and Vassago: small, local-only tools for macOS and Windows. No account, no telemetry.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/lemegeton-icon.svg" type="image/svg+xml">
+<script src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<script type="module" src="assets/download.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Site">
+    <a class="home" href="./"><img src="assets/lemegeton-icon.svg" alt="" width="28" height="28">Lemegeton</a>
+    <a href="goetia/">Goetia</a>
+    <a href="agares/">Agares</a>
+    <a href="vassago/">Vassago</a>
+    <a class="quiet" href="#support">Support</a>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  </nav>
+
+  <header class="hero">
+    <h1>Lemegeton</h1>
+    <p class="lead">Small tools for macOS and Windows. Local only: no account, no telemetry.</p>
+    <p class="muted">Named after the Lesser Key of Solomon, the book where these spirits are listed.</p>
+  </header>
+
+  <main>
+    <div class="cards">
+      <article class="card">
+        <h2><img class="app-icon" src="assets/goetia-icon.svg" alt="" width="40" height="40">Goetia</h2>
+        <a class="shot" href="goetia/" tabindex="-1">
+          <div class="pair"><img class="shot-light" src="assets/goetia-welcome-light.png" alt="Goetia's Home screen" width="1600" height="980"><img class="shot-dark" src="assets/goetia-welcome-dark.png" alt="Goetia's Home screen" width="1600" height="980" loading="lazy"></div>
+        </a>
+        <p>Every chat app in one window, and nothing but the chat.</p>
+        <p class="muted">macOS · Windows</p>
+        <p class="actions">
+          <a class="btn primary" href="goetia/#download">Download</a>
+          <a href="goetia/">Learn more →</a>
+        </p>
+      </article>
+
+      <article class="card">
+        <h2><img class="app-icon" src="assets/agares-icon.svg" alt="" width="40" height="40">Agares</h2>
+        <a class="shot" href="agares/" tabindex="-1">
+          <img src="assets/agares-panel-on.png" alt="The Agares panel with Vietnamese on" width="840" height="1424">
+        </a>
+        <p>Vietnamese Telex with no underline. Type <code>tieengs</code>, get <code>tiếng</code>.</p>
+        <p class="muted">macOS 13+</p>
+        <p class="actions">
+          <a class="btn primary" data-repo="agares" data-asset="mac" href="https://github.com/quyennguyenvu/agares/releases/latest">Download</a>
+          <a href="agares/">Learn more →</a>
+        </p>
+      </article>
+
+      <article class="card">
+        <h2><img class="app-icon" src="assets/vassago-icon.svg" alt="" width="40" height="40">Vassago</h2>
+        <a class="shot" href="vassago/" tabindex="-1">
+          <img src="assets/vassago-list.png" alt="Vassago's clipboard list" width="608" height="628">
+        </a>
+        <p>A clipboard history. Copy many things, then paste each one where it belongs.</p>
+        <p class="muted">macOS 13+</p>
+        <p class="actions">
+          <a class="btn primary" data-repo="vassago" data-asset="mac" href="https://github.com/quyennguyenvu/vassago/releases/latest">Download</a>
+          <a href="vassago/">Learn more →</a>
+        </p>
+      </article>
+    </div>
+
+    <section id="first-launch" class="panel">
+      <h2>Opening it the first time</h2>
+      <p>Until the apps are signed with an Apple Developer ID, macOS blocks the first launch with "Apple could not verify … is free of malware". Click <strong>Done</strong>, not Move to Trash, then either:</p>
+      <ol class="steps">
+        <li>open System Settings → Privacy &amp; Security, scroll to Security and click <strong>Open Anyway</strong>, or</li>
+        <li>paste the line for your app into Terminal:</li>
+      </ol>
+      <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Goetia.app</code><button class="copy" type="button">Copy</button></div>
+      <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Agares.app</code><button class="copy" type="button">Copy</button></div>
+      <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Vassago.app</code><button class="copy" type="button">Copy</button></div>
+      <p class="muted">You only do this once per app. On Windows, Goetia may show "Windows protected your PC": click More info, then Run anyway.</p>
+    </section>
+
+    <section id="support" class="panel support">
+      <img src="assets/vietqr.png" alt="VietQR code for a bank transfer tip" width="180" height="180">
+      <div>
+        <h2>Support</h2>
+        <p>Everything here is free. If an app earns its place on your computer, a tip helps cover the $99/yr Apple Developer ID that removes the first-launch warning.</p>
+        <p class="muted">Scan with any Vietnamese banking app, or transfer by hand:</p>
+        <dl>
+          <dt>Bank</dt><dd>[Bank name]</dd>
+          <dt>Account holder</dt><dd>[Account holder]</dd>
+          <dt>Account number</dt><dd>[Account number]</dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <nav aria-label="Apps">
+      <a href="goetia/">Goetia</a>
+      <a href="agares/">Agares</a>
+      <a href="vassago/">Vassago</a>
+      <a href="https://github.com/quyennguyenvu">GitHub</a>
+    </nav>
+    No telemetry, ever.
+  </footer>
+</div>
+</body>
+</html>

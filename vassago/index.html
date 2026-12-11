@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vassago · Lemegeton</title>
+<meta name="description" content="Vassago: a clipboard history for macOS. Copy many things, then paste each one where it belongs. Free.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/vassago-icon.svg" type="image/svg+xml">
+<script src="../assets/site.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/download.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Site">
+    <a class="home" href="../"><img src="../assets/lemegeton-icon.svg" alt="" width="28" height="28">Lemegeton</a>
+    <a href="../goetia/">Goetia</a>
+    <a href="../agares/">Agares</a>
+    <a href="./" aria-current="page">Vassago</a>
+    <a class="quiet" href="../#support">Support</a>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  </nav>
+
+  <main>
+    <header class="app-hero" id="download">
+      <div>
+        <h1><img class="app-icon" src="../assets/vassago-icon.svg" alt="" width="64" height="64">Vassago</h1>
+        <p class="pitch">Copy many things, then paste each one where it belongs. <kbd>⌃⌘V</kbd> and a digit.</p>
+        <p class="actions">
+          <a class="btn primary" data-repo="vassago" data-asset="mac" href="https://github.com/quyennguyenvu/vassago/releases/latest">Download for Mac</a>
+        </p>
+        <p class="meta"><span data-version="vassago">Latest release</span> · Free · macOS 13+ · Apple Silicon and Intel</p>
+      </div>
+      <img class="frame" src="../assets/vassago-list.png" alt="Vassago's clipboard list at the pointer: order codes, a screenshot, a PDF and text clips, each numbered for a one-key paste" width="608" height="628">
+    </header>
+
+    <section class="feature">
+      <div>
+        <h2>Find it without the accents</h2>
+        <p>Press <kbd>/</kbd> and type. <code>don hang</code> finds <code>Đơn hàng</code>.</p>
+      </div>
+      <img class="frame" src="../assets/vassago-list-search.png" alt="The list after typing don hang, narrowed to the one clip that starts with Đơn hàng" width="639" height="142" loading="lazy">
+    </section>
+
+    <section class="feature">
+      <div>
+        <h2>Your history, your rules</h2>
+        <p>Choose how much to keep, empty the macOS clipboard after a while, and pick your own hotkey.</p>
+      </div>
+      <img class="frame tall" src="../assets/vassago-panel.png" alt="The Vassago panel: history limits, clipboard clearing, hotkey presets and the history list" width="840" height="1566" loading="lazy">
+    </section>
+
+    <section class="also">
+      <h2>Also in Vassago</h2>
+      <ul class="points">
+        <li>Text, images and files</li>
+        <li>Your cursor stays put</li>
+        <li>Paste without formatting</li>
+        <li>Skips password-manager secrets</li>
+        <li>Survives a restart</li>
+        <li>Nothing you copy leaves your Mac</li>
+      </ul>
+    </section>
+
+    <section class="panel" id="install">
+      <h2>Install</h2>
+      <ol class="steps">
+        <li>Open the <code>.dmg</code> and drag Vassago onto Applications.</li>
+        <li>Open Vassago and turn it on under System Settings → Privacy &amp; Security → Accessibility, so it can paste for you. Its panel has a button that takes you there.</li>
+      </ol>
+      <details>
+        <summary>Mac says "Apple could not verify Vassago"?</summary>
+        <p>Click <strong>Done</strong>, not Move to Trash. Open System Settings → Privacy &amp; Security, scroll to Security and click <strong>Open Anyway</strong>. Or paste this into Terminal. You only do this once.</p>
+        <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Vassago.app</code><button class="copy" type="button">Copy</button></div>
+      </details>
+      <p class="muted">Found a bug or have an idea? Copy the report from Vassago's Diagnostics and <a href="https://github.com/quyennguyenvu/vassago/issues">tell me on GitHub</a>.</p>
+    </section>
+
+    <details class="panel support-card">
+      <summary>Vassago is free. If it earns its place, you can chip in.</summary>
+      <div class="support">
+        <img src="../assets/vietqr.png" alt="VietQR code for a bank transfer tip" width="180" height="180" loading="lazy">
+        <p>A tip helps cover the $99/yr Apple Developer ID that removes the first-launch warning. <a href="../#support">Transfer details</a></p>
+      </div>
+    </details>
+  </main>
+
+  <footer>
+    <nav aria-label="More from Lemegeton">
+      <a href="../">Lemegeton</a>
+      <a href="../goetia/">Goetia</a>
+      <a href="../agares/">Agares</a>
+    </nav>
+    No telemetry, ever.
+  </footer>
+</div>
+</body>
+</html>

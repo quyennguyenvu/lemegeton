@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agares · Lemegeton</title>
+<meta name="description" content="Agares: Vietnamese Telex typing for macOS with no underlined composing text. Free.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/agares-icon.svg" type="image/svg+xml">
+<script src="../assets/site.js"></script>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="../assets/download.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav" aria-label="Site">
+    <a class="home" href="../"><img src="../assets/lemegeton-icon.svg" alt="" width="28" height="28">Lemegeton</a>
+    <a href="../goetia/">Goetia</a>
+    <a href="./" aria-current="page">Agares</a>
+    <a href="../vassago/">Vassago</a>
+    <a class="quiet" href="../#support">Support</a>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+  </nav>
+
+  <main>
+    <header class="app-hero" id="download">
+      <div>
+        <h1><img class="app-icon" src="../assets/agares-icon.svg" alt="" width="64" height="64">Agares</h1>
+        <p class="pitch">Vietnamese Telex for macOS, with no underline.</p>
+        <p class="actions">
+          <a class="btn primary" data-repo="agares" data-asset="mac" href="https://github.com/quyennguyenvu/agares/releases/latest">Download for Mac</a>
+        </p>
+        <p class="meta"><span data-version="agares">Latest release</span> · Free · macOS 13+ · Apple Silicon and Intel</p>
+      </div>
+      <img class="frame tall" src="../assets/agares-panel-on.png" alt="The Agares panel with Vietnamese on: a glowing seal, a try-it field, hotkey presets and options" width="840" height="1424">
+    </header>
+
+    <section class="feature">
+      <div>
+        <h2>Nothing to confirm</h2>
+        <p>Every key lands as real text the moment you press it, so search boxes and filters react from the first letter.</p>
+      </div>
+      <p class="demo"><kbd>tieengs vieejt</kbd> → <strong>tiếng việt</strong></p>
+    </section>
+
+    <section class="feature">
+      <div>
+        <h2>One hotkey, never by accident</h2>
+        <p>⌃⇧Space switches, or record your own. The menu bar shows <code>V</code> or <code>E</code>, so you always know.</p>
+      </div>
+      <img class="frame tall" src="../assets/agares-panel-off.png" alt="The Agares panel with Vietnamese off" width="840" height="1424" loading="lazy">
+    </section>
+
+    <section class="feature">
+      <div>
+        <h2>Quiet updates</h2>
+        <p>Checks once a day and shows a dot when a new version is out. That check is the only thing Agares ever sends.</p>
+      </div>
+      <img class="frame tall" src="../assets/agares-panel-update.png" alt="The Agares panel when a newer version is available" width="840" height="1424" loading="lazy">
+    </section>
+
+    <section class="also">
+      <h2>Also in Agares</h2>
+      <ul class="points">
+        <li>Works in every app</li>
+        <li>Remembers the language per app</li>
+        <li>Optional switch sound</li>
+        <li>Launch at login</li>
+        <li>No third-party code</li>
+        <li>Nothing you type leaves your Mac</li>
+      </ul>
+    </section>
+
+    <section class="panel" id="install">
+      <h2>Install</h2>
+      <ol class="steps">
+        <li>Open the <code>.dmg</code> and drag Agares onto Applications.</li>
+        <li>Open Agares and turn it on under System Settings → Privacy &amp; Security → Accessibility. Its panel has a button that takes you there.</li>
+        <li>Use one Vietnamese typing tool at a time: quit OpenKey or GoTiengViet, and keep the macOS input source on ABC.</li>
+      </ol>
+      <details>
+        <summary>Mac says "Apple could not verify Agares"?</summary>
+        <p>Click <strong>Done</strong>, not Move to Trash. Open System Settings → Privacy &amp; Security, scroll to Security and click <strong>Open Anyway</strong>. Or paste this into Terminal. You only do this once.</p>
+        <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Agares.app</code><button class="copy" type="button">Copy</button></div>
+      </details>
+      <p class="muted">Found a bug or have an idea? Copy the report from Agares' Diagnostics and <a href="https://github.com/quyennguyenvu/agares/issues">tell me on GitHub</a>.</p>
+    </section>
+
+    <details class="panel support-card">
+      <summary>Agares is free. If it earns its place, you can chip in.</summary>
+      <div class="support">
+        <img src="../assets/vietqr.png" alt="VietQR code for a bank transfer tip" width="180" height="180" loading="lazy">
+        <p>A tip helps cover the $99/yr Apple Developer ID that removes the first-launch warning. <a href="../#support">Transfer details</a></p>
+      </div>
+    </details>
+  </main>
+
+  <footer>
+    <nav aria-label="More from Lemegeton">
+      <a href="../">Lemegeton</a>
+      <a href="../goetia/">Goetia</a>
+      <a href="../vassago/">Vassago</a>
+    </nav>
+    No telemetry, ever.
+  </footer>
+</div>
+</body>
+</html>
