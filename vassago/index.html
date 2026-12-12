@@ -27,11 +27,13 @@
       <div>
         <h1><img class="app-icon" src="../assets/vassago-icon.svg" alt="" width="64" height="64">Vassago</h1>
         <p class="pitch">Copy many things, then paste each one where it belongs. <kbd>⌃⌘V</kbd> and a digit.</p>
-        <p class="actions">
-          <a class="btn primary" data-repo="vassago" data-asset="mac" href="https://github.com/quyennguyenvu/vassago/releases/latest">Download for Mac</a>
-        </p>
+        <div class="install-cta">
+          <p class="install-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Install in one line</p>
+          <div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s vassago</code><button class="copy primary" type="button">Copy</button></div>
+          <p class="install-help">Open Terminal (⌘Space, type Terminal), paste and press Return. It downloads, checks and opens Vassago, with no warning to click through. <a class="read-script" href="https://github.com/quyennguyenvu/lemegeton/blob/main/install.sh" data-src="../install.sh">Read the script</a></p>
+        </div>
         <p class="meta"><span data-version="vassago">Latest release</span> · Free · macOS 13+ · Apple Silicon and Intel</p>
-        <p class="meta"><a href="#install">Or install with one Terminal line</a></p>
+        <p class="meta"><a href="#install">Prefer to download the .dmg? Steps below ↓</a></p>
       </div>
       <img class="frame" src="../assets/vassago-list.png" alt="Vassago's clipboard list at the pointer: order codes, a screenshot, a PDF and text clips, each numbered for a one-key paste" width="608" height="628">
     </header>
@@ -65,19 +67,23 @@
     </section>
 
     <section class="panel" id="install">
-      <h2>Install</h2>
-      <p><strong>Quickest on a Mac:</strong> paste this into Terminal. It installs the latest Vassago, checks its checksum and opens it, with no "Apple could not verify" warning. <a href="../install.sh">Read the script</a>.</p>
-      <div class="cmd"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s vassago</code><button class="copy" type="button">Copy</button></div>
-      <p>Or download it with the button above:</p>
-      <ol class="steps">
-        <li>Open the <code>.dmg</code> and drag Vassago onto Applications.</li>
-        <li>Open Vassago and turn it on under System Settings → Privacy &amp; Security → Accessibility, so it can paste for you. Its panel has a button that takes you there.</li>
+      <h2>Or download the .dmg</h2>
+      <p>The apps aren't notarized by Apple yet, so a downloaded copy needs one extra step before it opens. Do both:</p>
+      <ol class="steps big-steps">
+        <li><strong>Download and install.</strong>
+          <p class="actions"><a class="btn ghost" data-repo="vassago" data-asset="mac" href="https://github.com/quyennguyenvu/vassago/releases/latest">Download for Mac</a></p>
+          <p>Open the <code>.dmg</code> and drag Vassago onto Applications.</p>
+        </li>
+        <li><strong>Allow it once.</strong> Open Vassago. macOS says it was "Not Opened": click <strong>Done</strong>, not Move to Trash. Then either:
+          <ul class="either">
+            <li>open System Settings → Privacy &amp; Security, scroll to Security, click <strong>Open Anyway</strong>, then <strong>Open</strong>; or</li>
+            <li>paste this into Terminal:
+            <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Vassago.app</code><button class="copy" type="button">Copy</button></div></li>
+          </ul>
+        </li>
       </ol>
-      <details>
-        <summary>Mac says "Apple could not verify Vassago"?</summary>
-        <p>Click <strong>Done</strong>, not Move to Trash. Open System Settings → Privacy &amp; Security, scroll to Security and click <strong>Open Anyway</strong>. Or paste this into Terminal. You only do this once.</p>
-        <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Vassago.app</code><button class="copy" type="button">Copy</button></div>
-      </details>
+      <h3>Then, either way</h3>
+      <p>Turn Vassago on under System Settings → Privacy &amp; Security → Accessibility. Its panel has a button that takes you there.</p>
       <p class="muted">Found a bug or have an idea? Copy the report from Vassago's Diagnostics and <a href="https://github.com/quyennguyenvu/vassago/issues">tell me on GitHub</a>.</p>
     </section>
 

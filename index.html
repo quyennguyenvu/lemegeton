@@ -38,7 +38,7 @@
         <p>Every chat app in one window, and nothing but the chat.</p>
         <p class="muted">macOS · Windows</p>
         <p class="actions">
-          <a class="btn primary" href="goetia/#download">Download</a>
+          <a class="btn primary" href="#install">Install</a>
           <a href="goetia/">Learn more →</a>
         </p>
       </article>
@@ -51,7 +51,7 @@
         <p>Vietnamese Telex with no underline. Type <code>tieengs</code>, get <code>tiếng</code>.</p>
         <p class="muted">macOS 13+</p>
         <p class="actions">
-          <a class="btn primary" data-repo="agares" data-asset="mac" href="https://github.com/quyennguyenvu/agares/releases/latest">Download</a>
+          <a class="btn primary" href="#install">Install</a>
           <a href="agares/">Learn more →</a>
         </p>
       </article>
@@ -64,26 +64,38 @@
         <p>A clipboard history. Copy many things, then paste each one where it belongs.</p>
         <p class="muted">macOS 13+</p>
         <p class="actions">
-          <a class="btn primary" data-repo="vassago" data-asset="mac" href="https://github.com/quyennguyenvu/vassago/releases/latest">Download</a>
+          <a class="btn primary" href="#install">Install</a>
           <a href="vassago/">Learn more →</a>
         </p>
       </article>
     </div>
 
     <section id="install" class="panel">
-      <h2>Install</h2>
-      <p>The quickest way on a Mac: open Terminal (⌘Space, type Terminal), paste the line for your app and press Return. It downloads the latest version, checks it against the release's checksum, puts it in Applications and opens it, with no "Apple could not verify" warning. <a href="install.sh">Read the script</a>.</p>
-      <div class="cmd"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s goetia</code><button class="copy" type="button">Copy</button></div>
-      <div class="cmd"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s agares</code><button class="copy" type="button">Copy</button></div>
-      <div class="cmd"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s vassago</code><button class="copy" type="button">Copy</button></div>
-      <details>
-        <summary>Used the Download button and macOS blocked the app?</summary>
-        <p>Until the apps are signed with an Apple Developer ID, macOS blocks a downloaded app's first launch with "Apple could not verify … is free of malware". Click <strong>Done</strong>, not Move to Trash, then open System Settings → Privacy &amp; Security, scroll to Security and click <strong>Open Anyway</strong>. Or paste the line for your app into Terminal:</p>
-        <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Goetia.app</code><button class="copy" type="button">Copy</button></div>
-        <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Agares.app</code><button class="copy" type="button">Copy</button></div>
-        <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Vassago.app</code><button class="copy" type="button">Copy</button></div>
-      </details>
-      <p class="muted">You only do this once per app. On Windows, use Goetia's Download button; if Windows shows "Windows protected your PC", click More info, then Run anyway.</p>
+      <h2 class="install-label big"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Install in one line</h2>
+      <p>Open Terminal (⌘Space, type Terminal), paste the line for your app and press Return. It downloads the latest version, checks it, puts it in Applications and opens it, with no warning to click through. Mac only. <a class="read-script" href="https://github.com/quyennguyenvu/lemegeton/blob/main/install.sh" data-src="install.sh">Read the script</a></p>
+      <div class="app-cmd"><span class="app-cmd-name"><img src="assets/goetia-icon.svg" alt="" width="28" height="28">Goetia</span><div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s goetia</code><button class="copy primary" type="button">Copy</button></div></div>
+      <div class="app-cmd"><span class="app-cmd-name"><img src="assets/agares-icon.svg" alt="" width="28" height="28">Agares</span><div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s agares</code><button class="copy primary" type="button">Copy</button></div></div>
+      <div class="app-cmd"><span class="app-cmd-name"><img src="assets/vassago-icon.svg" alt="" width="28" height="28">Vassago</span><div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s vassago</code><button class="copy primary" type="button">Copy</button></div></div>
+      <div class="dmg">
+        <h3>Or download the .dmg</h3>
+        <p>The apps aren't notarized by Apple yet, so a downloaded copy needs one extra step before it opens. Do both:</p>
+        <ol class="steps big-steps">
+          <li><strong>Download and install.</strong>
+            <p class="actions"><a class="btn ghost" data-repo="agares" data-asset="mac" href="https://github.com/quyennguyenvu/agares/releases/latest">Agares</a> <a class="btn ghost" data-repo="vassago" data-asset="mac" href="https://github.com/quyennguyenvu/vassago/releases/latest">Vassago</a> <a class="btn ghost" href="goetia/#install">Goetia (Mac or Windows)</a></p>
+            <p>Open the <code>.dmg</code> and drag the app onto Applications.</p>
+          </li>
+          <li><strong>Allow it once.</strong> Open the app. macOS says it was "Not Opened": click <strong>Done</strong>, not Move to Trash. Then either:
+          <ul class="either">
+            <li>open System Settings → Privacy &amp; Security, scroll to Security, click <strong>Open Anyway</strong>, then <strong>Open</strong>; or</li>
+            <li>paste the line for your app into Terminal:
+            <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Goetia.app</code><button class="copy" type="button">Copy</button></div>
+            <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Agares.app</code><button class="copy" type="button">Copy</button></div>
+            <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Vassago.app</code><button class="copy" type="button">Copy</button></div></li>
+          </ul>
+        </li>
+        </ol>
+        <p class="muted">Agares and Vassago also need to be turned on under System Settings → Privacy &amp; Security → Accessibility, whichever way you install them.</p>
+      </div>
     </section>
 
     <section id="support" class="panel support">

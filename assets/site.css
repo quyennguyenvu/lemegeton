@@ -33,6 +33,8 @@ img { max-width: 100%; height: auto; }
 h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
 code, kbd { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg-1); border: 1px solid var(--border); border-radius: 6px; padding: 0.1em 0.4em; overflow-wrap: anywhere; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+/* let grid columns shrink below their longest word (the install URL) instead of widening the page */
+.app-hero > *, .feature > *, .cards > *, .support > * { min-width: 0; }
 .muted { color: var(--text-2); }
 
 /* nav */
@@ -70,7 +72,7 @@ code, kbd { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; backgrou
 .card .actions { margin-top: auto; }
 
 /* app page */
-.app-hero { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; padding: 32px 0 48px; }
+.app-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: 32px 0 48px; }
 .app-hero h1 { display: flex; align-items: center; gap: 16px; font-size: clamp(2.2rem, 6vw, 3rem); margin: 0; }
 .app-hero .pitch { font-size: 1.3rem; margin: 12px 0 24px; }
 .app-hero .meta { color: var(--text-2); margin: 16px 0 0; font-size: 0.95rem; }
@@ -94,7 +96,7 @@ code, kbd { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; backgrou
 .points li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 11px; height: 11px; border-radius: 50%; background: linear-gradient(135deg, #ff9e2c, #e8590c); box-shadow: 0 0 10px var(--icon-glow); }
 
 .cmd { display: flex; align-items: center; gap: 10px; margin: 10px 0; padding: 8px 8px 8px 14px; background: var(--bg-0); border: 1px solid var(--border); border-radius: 10px; }
-.cmd code { flex: 1; min-width: 0; background: none; border: 0; padding: 0; user-select: all; white-space: nowrap; overflow-x: auto; overflow-wrap: normal; }
+.cmd code { flex: 1; min-width: 0; background: none; border: 0; padding: 0; user-select: all; overflow-wrap: anywhere; }
 .copy { flex: none; padding: 6px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-1); color: var(--link); font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; cursor: pointer; }
 .copy:hover { border-color: var(--accent); }
 .copy:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -131,3 +133,44 @@ footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 2
   .nav .home { flex: 1 1 calc(100% - 60px); }
   .nav > a:not(.home) { order: 2; }
 }
+
+/* install in one line: the path the site recommends, so it outranks the Download buttons */
+.install-cta { margin: 4px 0 18px; padding: 16px; background: var(--bg-1); border: 1px solid var(--accent); border-radius: 14px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent), 0 10px 30px var(--icon-glow); }
+.install-label { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-weight: 700; }
+.install-label svg { width: 22px; height: 22px; flex: none; color: var(--accent); }
+.install-label.big { font-size: 1.4rem; margin-bottom: 12px; }
+.install-label.big svg { width: 28px; height: 28px; }
+.install-help { margin: 10px 0 0; font-size: 0.95rem; color: var(--text-2); }
+.cmd.big { margin: 0; padding: 10px 10px 10px 14px; border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.cmd.big code { font-size: 15px; }
+.copy.primary { background: linear-gradient(135deg, #d2470e, #b8400b); border-color: #b8400b; color: #ffffff; padding: 8px 16px; }
+.copy.primary:hover { background: linear-gradient(135deg, #c2410c, #9a3608); }
+.app-cmd { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 14px; align-items: center; margin: 12px 0; }
+.app-cmd-name { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.dmg { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
+.dmg h3, .panel h3 { font-size: 1.2rem; margin: 0 0 8px; }
+.big-steps > li { margin-bottom: 16px; }
+.big-steps .actions { margin: 10px 0; }
+.either { margin: 8px 0 0; padding-left: 1.2em; }
+.either li { margin-bottom: 6px; }
+@media (max-width: 860px) { .app-cmd { grid-template-columns: 1fr; gap: 6px; } }
+/* phones: the command gets the full width, its Copy button sits underneath */
+@media (max-width: 600px) { .cmd { flex-direction: column; align-items: stretch; } .cmd .copy { align-self: flex-end; } }
+
+/* "Read the script" dialog */
+.script-dialog { width: min(820px, calc(100% - 32px)); max-height: 85vh; padding: 0; color: var(--text-1); background: var(--bg-1); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 80px rgb(0 0 0 / 0.45); }
+.script-dialog::backdrop { background: rgb(0 0 0 / 0.55); }
+.script-box { display: flex; flex-direction: column; gap: 12px; max-height: 85vh; padding: 20px; }
+.script-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.script-head h2 { margin: 0; font: 600 1.1rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+.script-dialog pre { flex: 1; min-height: 0; margin: 0; padding: 14px 16px; overflow: auto; background: var(--bg-0); border: 1px solid var(--border); border-radius: 10px; }
+.script-dialog pre code { display: block; padding: 0; background: none; border: 0; font-size: 13px; line-height: 1.55; white-space: pre; overflow-wrap: normal; }
+.script-dialog .c { color: var(--text-2); font-style: italic; }
+.script-dialog .s { color: light-dark(#1a7f37, #7ee2a8); }
+.script-dialog .v { color: light-dark(#8250df, #d2a8ff); }
+.script-dialog .k { color: light-dark(#b4470a, #ff9e2c); font-weight: 700; }
+.script-dialog .o { color: light-dark(#0969da, #79c0ff); }
+.script-dialog p { margin: 0; }
+.dialog-close { padding: 6px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-0); color: var(--text-1); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.dialog-close:hover { border-color: var(--accent); }
+.dialog-close:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

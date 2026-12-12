@@ -27,14 +27,13 @@
       <div>
         <h1><img class="app-icon" src="../assets/goetia-icon.svg" alt="" width="64" height="64">Goetia</h1>
         <p class="pitch">Every chat app in one window, and nothing but the chat.</p>
-        <p class="actions">
-          <a class="btn primary" data-repo="goetia" data-asset="mac-arm64" href="https://github.com/quyennguyenvu/goetia/releases/latest">Mac · Apple Silicon</a>
-          <a class="btn ghost" data-repo="goetia" data-asset="mac-x64" href="https://github.com/quyennguyenvu/goetia/releases/latest">Mac · Intel</a>
-          <a class="btn ghost" data-repo="goetia" data-asset="win" href="https://github.com/quyennguyenvu/goetia/releases/latest">Windows</a>
-        </p>
+        <div class="install-cta">
+          <p class="install-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Install in one line</p>
+          <div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s goetia</code><button class="copy primary" type="button">Copy</button></div>
+          <p class="install-help">Open Terminal (⌘Space, type Terminal), paste and press Return. It downloads, checks and opens Goetia, with no warning to click through. Mac only. <a class="read-script" href="https://github.com/quyennguyenvu/lemegeton/blob/main/install.sh" data-src="../install.sh">Read the script</a></p>
+        </div>
         <p class="meta"><span data-version="goetia">Latest release</span> · Free · No account · No telemetry</p>
-        <p class="meta"><a href="#install">Or install with one Terminal line</a></p>
-        <p class="meta">Which Mac? Apple menu → About This Mac. A chip named "Apple M…" means Apple Silicon.</p>
+        <p class="meta"><a href="#install">Prefer to download the .dmg? Steps below ↓</a></p>
       </div>
       <div class="pair"><img class="frame shot-light" src="../assets/goetia-welcome-light.png" alt="Goetia's Home screen: pinned messages, summoned services and the services still unbound" width="1600" height="980"><img class="frame shot-dark" src="../assets/goetia-welcome-dark.png" alt="Goetia's Home screen: pinned messages, summoned services and the services still unbound" width="1600" height="980" loading="lazy"></div>
     </header>
@@ -97,19 +96,23 @@
     </section>
 
     <section class="panel" id="install">
-      <h2>Install</h2>
-      <p><strong>Quickest on a Mac:</strong> paste this into Terminal. It installs the latest Goetia, checks its checksum and opens it, with no "Apple could not verify" warning. <a href="../install.sh">Read the script</a>.</p>
-      <div class="cmd"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s goetia</code><button class="copy" type="button">Copy</button></div>
-      <p>Or download it with the button above:</p>
-      <ol class="steps">
-        <li><strong>Mac:</strong> open the <code>.dmg</code> and drag Goetia onto Applications.</li>
-        <li><strong>Windows:</strong> run the installer. If Windows says "Windows protected your PC", click More info, then Run anyway.</li>
+      <h2>Or download the .dmg</h2>
+      <p>The apps aren't notarized by Apple yet, so a downloaded copy needs one extra step before it opens. Do both:</p>
+      <ol class="steps big-steps">
+        <li><strong>Download and install.</strong>
+          <p class="actions"><a class="btn ghost" data-repo="goetia" data-asset="mac-arm64" href="https://github.com/quyennguyenvu/goetia/releases/latest">Mac · Apple Silicon</a> <a class="btn ghost" data-repo="goetia" data-asset="mac-x64" href="https://github.com/quyennguyenvu/goetia/releases/latest">Mac · Intel</a> <a class="btn ghost" data-repo="goetia" data-asset="win" href="https://github.com/quyennguyenvu/goetia/releases/latest">Windows</a></p>
+          <p class="muted">Which Mac? Apple menu → About This Mac. A chip named "Apple M…" means Apple Silicon.</p>
+          <p>Open the <code>.dmg</code> and drag Goetia onto Applications.</p>
+        </li>
+        <li><strong>Allow it once.</strong> Open Goetia. macOS says it was "Not Opened": click <strong>Done</strong>, not Move to Trash. Then either:
+          <ul class="either">
+            <li>open System Settings → Privacy &amp; Security, scroll to Security, click <strong>Open Anyway</strong>, then <strong>Open</strong>; or</li>
+            <li>paste this into Terminal:
+            <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Goetia.app</code><button class="copy" type="button">Copy</button></div></li>
+          </ul>
+        </li>
       </ol>
-      <details>
-        <summary>Mac says "Apple could not verify Goetia"?</summary>
-        <p>Click <strong>Done</strong>, not Move to Trash. Open System Settings → Privacy &amp; Security, scroll to Security and click <strong>Open Anyway</strong>. Or paste this into Terminal. You only do this once.</p>
-        <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Goetia.app</code><button class="copy" type="button">Copy</button></div>
-      </details>
+      <p>On Windows: run the installer. If Windows says "Windows protected your PC", click More info, then Run anyway.</p>
       <p class="muted">Found a bug or have an idea? <a href="https://github.com/quyennguyenvu/goetia/issues">Tell me on GitHub</a>.</p>
     </section>
 
