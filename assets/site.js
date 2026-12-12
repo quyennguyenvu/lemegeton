@@ -16,7 +16,8 @@
     const read = e.target.closest('.read-script');
     if (read) {
       e.preventDefault();
-      showScript(read.dataset.src, read.href);
+      // detail is 0 for a keyboard activation; only a mouse opener drops focus on close.
+      showScript(read.dataset.src, read.href, e.detail ? read : null);
       return;
     }
     // A Copy button copies the <code> just before it; where the clipboard is refused, the code stays click-to-select.
@@ -44,8 +45,9 @@
     code.append(line.slice(at));
   }
 
-  let dialog;
-  function showScript(src, viewUrl) {
+  let dialog, mouseOpener;
+  function showScript(src, viewUrl, opener) {
+    mouseOpener = opener;
     if (!dialog) {
       dialog = document.createElement('dialog');
       dialog.className = 'script-dialog';
@@ -59,6 +61,8 @@
       dialog.addEventListener('click', (ev) => {
         if (ev.target === dialog || ev.target.closest('.dialog-close')) dialog.close();
       });
+      // Closing returns focus to the link and Chrome paints it as keyboard focus.
+      dialog.addEventListener('close', () => mouseOpener?.blur());
       document.body.append(dialog);
     }
     const code = dialog.querySelector('code');
