@@ -31,6 +31,7 @@
           <a class="btn primary" data-repo="agares" data-asset="mac" href="https://github.com/quyennguyenvu/agares/releases/latest">Download for Mac</a>
         </p>
         <p class="meta"><span data-version="agares">Latest release</span> · Free · macOS 13+ · Apple Silicon and Intel</p>
+        <p class="meta"><a href="#install">Or install with one Terminal line</a></p>
       </div>
       <img class="frame tall" src="../assets/agares-panel-on.png" alt="The Agares panel with Vietnamese on: a glowing seal, a try-it field, hotkey presets and options" width="840" height="1424">
     </header>
@@ -73,16 +74,19 @@
 
     <section class="panel" id="install">
       <h2>Install</h2>
+      <p><strong>Quickest on a Mac:</strong> paste this into Terminal. It installs the latest Agares, checks its checksum and opens it, with no "Apple could not verify" warning. <a href="../install.sh">Read the script</a>.</p>
+      <div class="cmd"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s agares</code><button class="copy" type="button">Copy</button></div>
+      <p>Or download it with the button above:</p>
       <ol class="steps">
         <li>Open the <code>.dmg</code> and drag Agares onto Applications.</li>
         <li>Open Agares and turn it on under System Settings → Privacy &amp; Security → Accessibility. Its panel has a button that takes you there.</li>
-        <li>Use one Vietnamese typing tool at a time: quit OpenKey or GoTiengViet, and keep the macOS input source on ABC.</li>
       </ol>
       <details>
         <summary>Mac says "Apple could not verify Agares"?</summary>
         <p>Click <strong>Done</strong>, not Move to Trash. Open System Settings → Privacy &amp; Security, scroll to Security and click <strong>Open Anyway</strong>. Or paste this into Terminal. You only do this once.</p>
         <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Agares.app</code><button class="copy" type="button">Copy</button></div>
       </details>
+      <p>Either way, use one Vietnamese typing tool at a time: quit OpenKey or GoTiengViet, and keep the macOS input source on ABC.</p>
       <p class="muted">Found a bug or have an idea? Copy the report from Agares' Diagnostics and <a href="https://github.com/quyennguyenvu/agares/issues">tell me on GitHub</a>.</p>
     </section>
 
