@@ -27,66 +27,87 @@
       <div>
         <h1><img class="app-icon" src="../assets/vassago-icon.svg" alt="" width="64" height="64">Vassago</h1>
         <p class="pitch">Copy many things, then paste each one where it belongs. <kbd>⌃⌘V</kbd> and a digit.</p>
+        <ul class="points">
+          <li>Text, images and files</li>
+          <li>Your own limits and hotkey</li>
+          <li>Paste without formatting</li>
+          <li>Skips password-manager secrets</li>
+          <li>Survives a restart</li>
+          <li>Nothing you copy leaves your Mac</li>
+        </ul>
       </div>
-      <img class="frame" src="../assets/vassago-list.png" alt="Vassago's clipboard list at the pointer: order codes, a screenshot, a PDF and text clips, each numbered for a one-key paste" width="608" height="628">
+      <img class="frame tall cutout" src="../assets/vassago-panel.png" alt="The Vassago panel: history limits, clipboard clearing, hotkey presets and the history list" width="840" height="1514">
       <div class="hero-install">
         <div class="install-cta">
-          <p class="install-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Install in one line</p>
-          <div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s vassago</code><button class="copy primary" type="button">Copy</button></div>
-          <p class="install-help">Open Terminal (⌘Space, type Terminal), paste and press Return. It downloads, checks and opens Vassago, with no warning to click through. <a class="read-script" href="https://github.com/quyennguyenvu/lemegeton/blob/main/install.sh" data-src="../install.sh">Read the script</a></p>
+          <div class="tabs" role="tablist" aria-label="How to install">
+            <button type="button" role="tab" id="tab-terminal" aria-controls="pane-terminal" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Install in one line</button>
+            <button type="button" role="tab" id="tab-install" aria-controls="install" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download the .dmg</button>
+          </div>
+          <div class="install-pane" role="tabpanel" id="pane-terminal" aria-labelledby="tab-terminal">
+            <div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s vassago</code><button class="copy primary" type="button">Copy</button></div>
+            <p class="install-help">Open Terminal (⌘Space, type Terminal), paste and press Return. It downloads, checks and opens Vassago, with no warning to click through. <a class="read-script" href="https://github.com/quyennguyenvu/lemegeton/blob/main/install.sh" data-src="../install.sh">Read the script</a></p>
+          </div>
+          <div class="install-pane" role="tabpanel" id="install" aria-labelledby="tab-install">
+            <p>The apps aren't notarized by Apple yet, so a downloaded copy needs one extra step before it opens. Do both:</p>
+            <ol class="steps big-steps">
+              <li><strong>Download and install.</strong>
+                <p class="actions"><a class="btn ghost" data-repo="vassago" data-asset="mac" href="https://github.com/quyennguyenvu/vassago/releases/latest">Download for Mac</a></p>
+                <p>Open the <code>.dmg</code> and drag Vassago onto Applications.</p>
+              </li>
+              <li><strong>Allow it once.</strong> Open Vassago. macOS says it was "Not Opened": click <strong>Done</strong>, not Move to Trash. Then either:
+                <ul class="either">
+                  <li>open System Settings → Privacy &amp; Security, scroll to Security, click <strong>Open Anyway</strong>, then <strong>Open</strong>; or</li>
+                  <li>paste this into Terminal:
+                  <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Vassago.app</code><button class="copy" type="button">Copy</button></div></li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+          <div class="install-after">
+            <p><strong>Then, either way:</strong> Turn Vassago on under System Settings → Privacy &amp; Security → Accessibility. Its panel has a button that takes you there.</p>
+            <p class="muted">Found a bug or have an idea? Copy the report from Vassago's Diagnostics and <a href="https://github.com/quyennguyenvu/vassago/issues">tell me on GitHub</a>.</p>
+          </div>
         </div>
         <p class="meta"><span data-version="vassago">Latest release</span> · Free · macOS 13+ · Apple Silicon and Intel</p>
-        <p class="meta"><a href="#install">Prefer to download the .dmg? Steps below ↓</a></p>
       </div>
     </header>
 
-    <section class="feature">
-      <div>
-        <h2>Find it without the accents</h2>
-        <p>Press <kbd>/</kbd> and type. <code>don hang</code> finds <code>Đơn hàng</code>.</p>
-      </div>
-      <img class="frame" src="../assets/vassago-list-search.png" alt="The list after typing don hang, narrowed to the one clip that starts with Đơn hàng" width="639" height="142" loading="lazy">
-    </section>
-
-    <section class="feature">
-      <div>
-        <h2>Your history, your rules</h2>
-        <p>Choose how much to keep, empty the macOS clipboard after a while, and pick your own hotkey.</p>
-      </div>
-      <img class="frame tall" src="../assets/vassago-panel.png" alt="The Vassago panel: history limits, clipboard clearing, hotkey presets and the history list" width="840" height="1566" loading="lazy">
-    </section>
-
-    <section class="also">
-      <h2>Also in Vassago</h2>
-      <ul class="points">
-        <li>Text, images and files</li>
-        <li>Your cursor stays put</li>
-        <li>Paste without formatting</li>
-        <li>Skips password-manager secrets</li>
-        <li>Survives a restart</li>
-        <li>Nothing you copy leaves your Mac</li>
-      </ul>
-    </section>
-
-    <section class="panel" id="install">
-      <h2>Or download the .dmg</h2>
-      <p>The apps aren't notarized by Apple yet, so a downloaded copy needs one extra step before it opens. Do both:</p>
-      <ol class="steps big-steps">
-        <li><strong>Download and install.</strong>
-          <p class="actions"><a class="btn ghost" data-repo="vassago" data-asset="mac" href="https://github.com/quyennguyenvu/vassago/releases/latest">Download for Mac</a></p>
-          <p>Open the <code>.dmg</code> and drag Vassago onto Applications.</p>
-        </li>
-        <li><strong>Allow it once.</strong> Open Vassago. macOS says it was "Not Opened": click <strong>Done</strong>, not Move to Trash. Then either:
-          <ul class="either">
-            <li>open System Settings → Privacy &amp; Security, scroll to Security, click <strong>Open Anyway</strong>, then <strong>Open</strong>; or</li>
-            <li>paste this into Terminal:
-            <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Vassago.app</code><button class="copy" type="button">Copy</button></div></li>
-          </ul>
-        </li>
-      </ol>
-      <h3>Then, either way</h3>
-      <p>Turn Vassago on under System Settings → Privacy &amp; Security → Accessibility. Its panel has a button that takes you there.</p>
-      <p class="muted">Found a bug or have an idea? Copy the report from Vassago's Diagnostics and <a href="https://github.com/quyennguyenvu/vassago/issues">tell me on GitHub</a>.</p>
+    <section class="bento" aria-label="Features">
+      <article class="tile c6">
+        <div class="tile-text">
+          <h2>Copy many, then paste many</h2>
+          <p>Copy a run of things, then paste each one with <kbd>⌃⌘V</kbd> and its digit. The list opens at the pointer and never takes your cursor.</p>
+        </div>
+        <div class="tile-shot"><img class="frame cutout" src="../assets/vassago-list.png" alt="Vassago's clipboard list at the pointer: order codes, a screenshot, a PDF and text clips, each numbered for a one-key paste" width="646" height="622" loading="lazy"></div>
+      </article>
+      <article class="tile c6">
+        <div class="tile-text">
+          <h2>Paste the next clip</h2>
+          <p>Keep <kbd>⌃⌘</kbd> held and tap <kbd>V</kbd> twice: the clip you copied after the last one pastes. A tick marks where you are.</p>
+        </div>
+        <div class="tile-shot"><img class="frame cutout" src="../assets/vassago-paste-next.png" alt="The list after pasting clip 3 and then the next one: a tick marks ORD-58213, the clip pasted last" width="674" height="622" loading="lazy"></div>
+      </article>
+      <article class="tile c12">
+        <div class="tile-text">
+          <h2>Find it without the accents</h2>
+          <p>Press <kbd>/</kbd> and type. <code>don hang</code> finds <code>Đơn hàng</code>.</p>
+        </div>
+        <div class="tile-shot"><img class="frame cutout" src="../assets/vassago-list-search.png" alt="The list after typing don hang, narrowed to the one clip that starts with Đơn hàng" width="672" height="134" loading="lazy"></div>
+      </article>
+      <article class="tile c5">
+        <div class="tile-text">
+          <h2>It tells you why</h2>
+          <p>A yellow sign on the menu bar means a permission is missing. The list says which, and takes you to it.</p>
+        </div>
+        <div class="tile-shot"><img class="frame cutout" src="../assets/vassago-warning.png" alt="The list with Accessibility missing: its first row, Grant Accessibility to paste directly, takes you to the setting" width="610" height="622" loading="lazy"></div>
+      </article>
+      <article class="tile c7 side high">
+        <div class="tile-text">
+          <h2>A report you can read</h2>
+          <p>One page shows what Vassago did and what is true right now. It never holds anything you copied.</p>
+        </div>
+        <div class="tile-shot"><img class="frame cutout" src="../assets/vassago-diagnostics.png" alt="Vassago's Diagnostics page: permissions, hotkeys and history at a glance, then each copy it recorded, by type and size only" width="840" height="1514" loading="lazy"></div>
+      </article>
     </section>
 
     <details class="panel support-card">

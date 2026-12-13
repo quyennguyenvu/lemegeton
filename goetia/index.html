@@ -27,16 +27,56 @@
       <div>
         <h1><img class="app-icon" src="../assets/goetia-icon.svg" alt="" width="64" height="64">Goetia</h1>
         <p class="pitch">Every chat app in one window, and nothing but the chat.</p>
+        <ul class="points">
+          <li>Native notifications</li>
+          <li>Banners stack per chat</li>
+          <li>Banners open the right chat</li>
+          <li>"Continue with Facebook" without the browser</li>
+          <li>Separate login per service</li>
+          <li>Nothing leaves your computer</li>
+        </ul>
       </div>
       <div class="pair"><img class="frame shot-light" src="../assets/goetia-welcome-light.png" alt="Goetia's Home screen: pinned messages, summoned services and the services still unbound" width="1600" height="980"><img class="frame shot-dark" src="../assets/goetia-welcome-dark.png" alt="Goetia's Home screen: pinned messages, summoned services and the services still unbound" width="1600" height="980" loading="lazy"></div>
       <div class="hero-install">
         <div class="install-cta">
-          <p class="install-label"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Install in one line</p>
-          <div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s goetia</code><button class="copy primary" type="button">Copy</button></div>
-          <p class="install-help">Open Terminal (⌘Space, type Terminal), paste and press Return. It downloads, checks and opens Goetia, with no warning to click through. Mac only. <a class="read-script" href="https://github.com/quyennguyenvu/lemegeton/blob/main/install.sh" data-src="../install.sh">Read the script</a></p>
+          <div class="tabs" role="tablist" aria-label="How to install">
+            <button type="button" role="tab" id="tab-terminal" aria-controls="pane-terminal" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Install in one line</button>
+            <button type="button" role="tab" id="tab-install" aria-controls="install" aria-selected="false" data-windows-first><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Mac or Windows</button>
+          </div>
+          <div class="install-pane" role="tabpanel" id="pane-terminal" aria-labelledby="tab-terminal">
+            <div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s goetia</code><button class="copy primary" type="button">Copy</button></div>
+            <p class="install-help">Open Terminal (⌘Space, type Terminal), paste and press Return. It downloads, checks and opens Goetia, with no warning to click through. Mac only. <a class="read-script" href="https://github.com/quyennguyenvu/lemegeton/blob/main/install.sh" data-src="../install.sh">Read the script</a></p>
+          </div>
+          <div class="install-pane" role="tabpanel" id="install" aria-labelledby="tab-install">
+            <div class="os-steps">
+              <h3>Mac</h3>
+              <p>The apps aren't notarized by Apple yet, so a downloaded copy needs one extra step before it opens. Do both:</p>
+              <ol class="steps big-steps">
+                <li><strong>Download and install.</strong>
+                  <p class="actions"><a class="btn ghost" data-repo="goetia" data-asset="mac-arm64" href="https://github.com/quyennguyenvu/goetia/releases/latest">Mac · Apple Silicon</a> <a class="btn ghost" data-repo="goetia" data-asset="mac-x64" href="https://github.com/quyennguyenvu/goetia/releases/latest">Mac · Intel</a></p>
+                  <p class="muted">Which Mac? Apple menu → About This Mac. A chip named "Apple M…" means Apple Silicon.</p>
+                  <p>Open the <code>.dmg</code> and drag Goetia onto Applications.</p>
+                </li>
+                <li><strong>Allow it once.</strong> Open Goetia. macOS says it was "Not Opened": click <strong>Done</strong>, not Move to Trash. Then either:
+                  <ul class="either">
+                    <li>open System Settings → Privacy &amp; Security, scroll to Security, click <strong>Open Anyway</strong>, then <strong>Open</strong>; or</li>
+                    <li>paste this into Terminal:
+                    <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Goetia.app</code><button class="copy" type="button">Copy</button></div></li>
+                  </ul>
+                </li>
+              </ol>
+            </div>
+            <div class="os-steps" data-windows-first>
+              <h3>Windows</h3>
+              <p class="actions"><a class="btn ghost" data-repo="goetia" data-asset="win" href="https://github.com/quyennguyenvu/goetia/releases/latest">Download for Windows</a></p>
+              <p>Run the installer. If Windows says "Windows protected your PC", click More info, then Run anyway.</p>
+            </div>
+          </div>
+          <div class="install-after">
+            <p class="muted">Found a bug or have an idea? <a href="https://github.com/quyennguyenvu/goetia/issues">Tell me on GitHub</a>.</p>
+          </div>
         </div>
         <p class="meta"><span data-version="goetia">Latest release</span> · Free · No account · No telemetry</p>
-        <p class="meta"><a href="#install">Prefer to download the .dmg? Steps below ↓</a></p>
       </div>
     </header>
 
@@ -45,77 +85,56 @@
       <li>Slack</li><li>Microsoft Teams</li><li>Zalo</li><li>TikTok</li><li>Shopee</li>
     </ul>
 
-    <section class="feature wide">
-      <div>
-        <h2>Badges that don't lie</h2>
-        <p>Unread counts for every service in one rail. When a site changes, you get a grey dot, never a confident zero.</p>
-      </div>
-      <div class="pair"><img class="frame shot-light" src="../assets/goetia-rail-badges-light.png" alt="The service rail with an unread badge on Zalo" width="802" height="88" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-rail-badges-dark.png" alt="The service rail with an unread badge on Zalo" width="802" height="88" loading="lazy"></div>
-    </section>
-
-    <section class="feature wide">
-      <div>
-        <h2>Pin a message, get a todo list</h2>
-        <p>Select any message and press ⌘⇧S. Drag to reprioritise, add a reminder, and click a pin to land back in that conversation.</p>
-      </div>
-      <div class="pair"><img class="frame shot-light" src="../assets/goetia-pins-light.png" alt="The pinboard: four pinned messages from Slack, WhatsApp, Zalo and Discord, the top one in progress" width="1600" height="427" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-pins-dark.png" alt="The pinboard: four pinned messages from Slack, WhatsApp, Zalo and Discord, the top one in progress" width="1600" height="427" loading="lazy"></div>
-    </section>
-
-    <section class="feature">
-      <div>
-        <h2>⌘K to any conversation</h2>
-        <p>Your recent chats across every service, a few keys away.</p>
-      </div>
-      <div class="pair"><img class="frame shot-light" src="../assets/goetia-quick-switcher-light.png" alt="The quick switcher: recent conversations above the matching services" width="1120" height="940" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-quick-switcher-dark.png" alt="The quick switcher: recent conversations above the matching services" width="1120" height="940" loading="lazy"></div>
-    </section>
-
-    <section class="feature">
-      <div>
-        <h2>Passkeys with a Touch ID tap</h2>
-        <p>Goetia keeps its own encrypted passkeys, so signing in needs no browser.</p>
-      </div>
-      <div class="pair"><img class="frame shot-light" src="../assets/goetia-passkeys-light.png" alt="Settings, Passkeys: saved passkeys for three sites" width="1520" height="862" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-passkeys-dark.png" alt="Settings, Passkeys: saved passkeys for three sites" width="1520" height="862" loading="lazy"></div>
-    </section>
-
-    <section class="feature">
-      <div>
-        <h2>Light Sleep</h2>
-        <p>Idle chats sleep, then wake for a moment to catch new messages. Nine chats without nine browsers' worth of memory.</p>
-      </div>
-      <div class="pair"><img class="frame tall shot-light" src="../assets/goetia-waking-light.png" alt="A sleeping service waking up" width="416" height="482" loading="lazy"><img class="frame tall shot-dark" src="../assets/goetia-waking-dark.png" alt="A sleeping service waking up" width="416" height="482" loading="lazy"></div>
-    </section>
-
-    <section class="also">
-      <h2>Also in Goetia</h2>
-      <ul class="points">
-        <li>Native notifications</li>
-        <li>Mute and quiet hours</li>
-        <li>Banners open the right chat</li>
-        <li>App lock with Touch ID</li>
-        <li>Separate login per service</li>
-        <li>Nothing leaves your computer</li>
-      </ul>
-    </section>
-
-    <section class="panel" id="install">
-      <h2>Or download the .dmg</h2>
-      <p>The apps aren't notarized by Apple yet, so a downloaded copy needs one extra step before it opens. Do both:</p>
-      <ol class="steps big-steps">
-        <li><strong>Download and install.</strong>
-          <p class="actions"><a class="btn ghost" data-repo="goetia" data-asset="mac-arm64" href="https://github.com/quyennguyenvu/goetia/releases/latest">Mac · Apple Silicon</a> <a class="btn ghost" data-repo="goetia" data-asset="mac-x64" href="https://github.com/quyennguyenvu/goetia/releases/latest">Mac · Intel</a> <a class="btn ghost" data-repo="goetia" data-asset="win" href="https://github.com/quyennguyenvu/goetia/releases/latest">Windows</a></p>
-          <p class="muted">Which Mac? Apple menu → About This Mac. A chip named "Apple M…" means Apple Silicon.</p>
-          <p>Open the <code>.dmg</code> and drag Goetia onto Applications.</p>
-        </li>
-        <li><strong>Allow it once.</strong> Open Goetia. macOS says it was "Not Opened": click <strong>Done</strong>, not Move to Trash. Then either:
-          <ul class="either">
-            <li>open System Settings → Privacy &amp; Security, scroll to Security, click <strong>Open Anyway</strong>, then <strong>Open</strong>; or</li>
-            <li>paste this into Terminal:
-            <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Goetia.app</code><button class="copy" type="button">Copy</button></div></li>
-          </ul>
-        </li>
-      </ol>
-      <p>On Windows: run the installer. If Windows says "Windows protected your PC", click More info, then Run anyway.</p>
-      <p class="muted">Found a bug or have an idea? <a href="https://github.com/quyennguyenvu/goetia/issues">Tell me on GitHub</a>.</p>
+    <section class="bento" aria-label="Features">
+      <article class="tile c12">
+        <div class="tile-text">
+          <h2>Badges that don't lie</h2>
+          <p>Unread counts for every service in one rail. When a site changes, you get a grey dot, never a confident zero.</p>
+        </div>
+        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-rail-badges-light.png" alt="The service rail with an unread badge on Zalo" width="802" height="88" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-rail-badges-dark.png" alt="The service rail with an unread badge on Zalo" width="802" height="88" loading="lazy"></div></div>
+      </article>
+      <article class="tile c12">
+        <div class="tile-text">
+          <h2>Pin a message, get a todo list</h2>
+          <p>Select any message and press ⌘⇧S. Drag to reprioritise, add a reminder, and click a pin to land back in that conversation.</p>
+        </div>
+        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-pins-light.png" alt="The pinboard: four pinned messages from Slack, WhatsApp, Zalo and Discord, the top one in progress" width="1600" height="427" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-pins-dark.png" alt="The pinboard: four pinned messages from Slack, WhatsApp, Zalo and Discord, the top one in progress" width="1600" height="427" loading="lazy"></div></div>
+      </article>
+      <article class="tile c5">
+        <div class="tile-text">
+          <h2>⌘K to any conversation</h2>
+          <p>Your recent chats across every service, a few keys away.</p>
+        </div>
+        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-quick-switcher-light.png" alt="The quick switcher: recent conversations above the matching services" width="1120" height="940" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-quick-switcher-dark.png" alt="The quick switcher: recent conversations above the matching services" width="1120" height="940" loading="lazy"></div></div>
+      </article>
+      <article class="tile c7">
+        <div class="tile-text">
+          <h2>Passkeys with a Touch ID tap</h2>
+          <p>Goetia keeps its own encrypted passkeys, so signing in needs no browser.</p>
+        </div>
+        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-passkeys-light.png" alt="Settings, Passkeys: saved passkeys for three sites" width="1520" height="862" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-passkeys-dark.png" alt="Settings, Passkeys: saved passkeys for three sites" width="1520" height="862" loading="lazy"></div></div>
+      </article>
+      <article class="tile c7">
+        <div class="tile-text">
+          <h2>Quiet hours</h2>
+          <p>Banners and page sounds pause on the nights you pick. Badges keep counting.</p>
+        </div>
+        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-notifications-light.png" alt="Settings, Notifications: mute all, the notification sound, and quiet hours from 22:00 to 07:00 on weekdays" width="1520" height="862" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-notifications-dark.png" alt="Settings, Notifications: mute all, the notification sound, and quiet hours from 22:00 to 07:00 on weekdays" width="1520" height="862" loading="lazy"></div></div>
+      </article>
+      <article class="tile c5">
+        <div class="tile-text">
+          <h2>Lock it</h2>
+          <p>Set a passcode and Goetia opens behind it, or Touch ID, at launch and whenever you press <kbd>⌘⇧L</kbd>. While locked, banners only say which service they came from.</p>
+        </div>
+        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-lock-light.png" alt="The lock screen: Goetia is locked, with a passcode field and an Unlock button" width="880" height="836" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-lock-dark.png" alt="The lock screen: Goetia is locked, with a passcode field and an Unlock button" width="880" height="836" loading="lazy"></div></div>
+      </article>
+      <article class="tile c12 side">
+        <div class="tile-text">
+          <h2>Light Sleep</h2>
+          <p>Idle chats sleep, then wake for a moment to catch new messages. Nine chats without nine browsers' worth of memory.</p>
+        </div>
+        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-waking-light.png" alt="A sleeping service waking up" width="416" height="482" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-waking-dark.png" alt="A sleeping service waking up" width="416" height="482" loading="lazy"></div></div>
+      </article>
     </section>
 
     <details class="panel support-card">

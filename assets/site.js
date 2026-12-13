@@ -20,6 +20,16 @@
       showScript(read.dataset.src, read.href, e.detail ? read : null);
       return;
     }
+    const tab = e.target.closest('[role="tab"]');
+    if (tab) {
+      select(tab);
+      return;
+    }
+    const zoomer = e.target.closest('.zoom');
+    if (zoomer) {
+      showShot(zoomer.parentElement, e.detail ? zoomer : null);
+      return;
+    }
     // A Copy button copies the <code> just before it; where the clipboard is refused, the code stays click-to-select.
     const btn = e.target.closest('.copy');
     if (!btn) return;
@@ -27,6 +37,64 @@
       btn.textContent = 'Copied';
       setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
     }, () => {});
+  });
+
+  // Tabs: each tab shows the panel it controls. Without this script every panel stays visible.
+  function select(tab, focus) {
+    for (const t of tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]')) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    }
+    if (focus) tab.focus();
+  }
+  // A link to a panel's id, such as #install, opens its tab.
+  function selectHash() {
+    const id = location.hash.slice(1);
+    const tab = id && document.querySelector(`[role="tab"][aria-controls="${CSS.escape(id)}"]`);
+    if (!tab) return;
+    select(tab);
+    tab.scrollIntoView({ block: 'center' });
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    for (const tab of document.querySelectorAll('[role="tab"][aria-selected="true"]')) select(tab);
+    // The one-line installer is Mac only: on Windows, open the marked tab and put the marked steps first.
+    if (/Windows/.test(navigator.userAgent)) {
+      for (const el of document.querySelectorAll('[data-windows-first]')) {
+        if (el.getAttribute('role') === 'tab') select(el);
+        else el.parentElement.prepend(el);
+      }
+    }
+    selectHash();
+    // A feature tile with a screenshot gets a button over the whole card that opens the shot full size.
+    for (const tile of document.querySelectorAll('.tile')) {
+      if (!tile.querySelector('.tile-shot img')) continue;
+      const zoomer = document.createElement('button');
+      zoomer.type = 'button';
+      zoomer.className = 'zoom';
+      zoomer.setAttribute('aria-label', `${tile.querySelector('h2').textContent}: view the screenshot full size`);
+      tile.append(zoomer);
+    }
+  });
+  addEventListener('hashchange', selectHash);
+  // The glow on a feature tile follows the pointer.
+  document.addEventListener('pointermove', (e) => {
+    const tile = e.target.closest?.('.tile');
+    if (!tile) return;
+    const box = tile.getBoundingClientRect();
+    tile.style.setProperty('--mx', `${e.clientX - box.left}px`);
+    tile.style.setProperty('--my', `${e.clientY - box.top}px`);
+  });
+  document.addEventListener('keydown', (e) => {
+    const tab = e.target.closest?.('[role="tab"]');
+    if (!tab) return;
+    const tabs = [...tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]')];
+    const i = tabs.indexOf(tab);
+    const next = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    select(tabs[(next + tabs.length) % tabs.length], true);
   });
 
   // Just enough shell highlighting for install.sh. Leftmost match wins, so a quote or # inside a string stays string.
@@ -77,5 +145,26 @@
         }, () => { code.textContent = 'Could not load the script here. Use "View on GitHub" below.'; });
     }
     dialog.showModal();
+  }
+
+  let zoom;
+  function showShot(tile, opener) {
+    mouseOpener = opener;
+    if (!zoom) {
+      zoom = document.createElement('dialog');
+      zoom.className = 'zoom-dialog';
+      zoom.innerHTML = '<button class="dialog-close" type="button" aria-label="Close">Close</button><img alt="">';
+      // Anything closes it: the backdrop, the picture or the button.
+      zoom.addEventListener('click', () => zoom.close());
+      zoom.addEventListener('close', () => mouseOpener?.blur());
+      document.body.append(zoom);
+    }
+    // In a light and dark pair, only the one on screen has an offsetParent.
+    const shot = [...tile.querySelectorAll('.tile-shot img')].find((img) => img.offsetParent);
+    const img = zoom.querySelector('img');
+    img.src = shot.src;
+    img.alt = shot.alt;
+    img.className = shot.className;
+    zoom.showModal();
   }
 })();

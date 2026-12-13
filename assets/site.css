@@ -34,7 +34,7 @@ h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; }
 code, kbd { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg-1); border: 1px solid var(--border); border-radius: 6px; padding: 0.1em 0.4em; overflow-wrap: anywhere; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
 /* let grid columns shrink below their longest word (the install URL) instead of widening the page */
-.app-hero > *, .feature > *, .cards > *, .support > * { min-width: 0; }
+.app-hero > *, .bento > *, .cards > *, .support > * { min-width: 0; }
 .muted { color: var(--text-2); }
 
 /* nav */
@@ -75,22 +75,16 @@ code, kbd { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; backgrou
 .app-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; padding: 32px 0 48px; }
 .app-hero h1 { display: flex; align-items: center; gap: 16px; font-size: clamp(2.2rem, 6vw, 3rem); margin: 0; }
 .app-hero .pitch { font-size: 1.3rem; margin: 12px 0 24px; }
+.app-hero .points { grid-template-columns: 1fr; gap: 10px; }
 .app-hero .meta { color: var(--text-2); margin: 16px 0 0; font-size: 0.95rem; }
 .frame { display: block; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 12px 40px var(--shadow); }
 .tall { max-height: 560px; width: auto; margin: 0 auto; display: block; }
+/* window and menu captures carry their own rounded corners: shadow their shape, not a box */
+.frame.cutout { border: 0; border-radius: 0; box-shadow: none; filter: drop-shadow(0 0 1px var(--border)) drop-shadow(0 12px 28px var(--shadow)); }
 
-.feature { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: center; padding: 40px 0; border-top: 1px solid var(--border); }
-.feature:nth-of-type(even) > :first-child { order: 2; }
-.feature h2 { font-size: 1.6rem; margin: 0 0 8px; }
-.feature p { margin: 0; color: var(--text-2); font-size: 1.1rem; }
-.feature figure { margin: 0; }
-.feature.wide { grid-template-columns: 1fr; gap: 20px; }
-.feature.wide > :first-child { order: 0; max-width: 40em; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 32px 0; margin: 0; border-top: 1px solid var(--border); }
 .chips li { background: var(--bg-1); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: 0.95rem; }
-.also { padding: 40px 0; border-top: 1px solid var(--border); }
-.also h2 { font-size: 1.6rem; margin: 0 0 20px; }
 .points { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px 32px; list-style: none; padding: 0; margin: 0; }
 .points li { position: relative; padding-left: 26px; font-size: 1.05rem; line-height: 1.4; text-wrap: balance; }
 .points li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 11px; height: 11px; border-radius: 50%; background: linear-gradient(135deg, #ff9e2c, #e8590c); box-shadow: 0 0 10px var(--icon-glow); }
@@ -127,8 +121,7 @@ footer { padding: 32px 0 48px; color: var(--text-2); border-top: 1px solid var(-
 footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 8px; }
 
 @media (max-width: 860px) {
-  .cards, .app-hero, .feature, .support { grid-template-columns: 1fr; gap: 24px; }
-  .feature:nth-of-type(even) > :first-child { order: 0; }
+  .cards, .app-hero, .support { grid-template-columns: 1fr; gap: 24px; }
   .support img { margin: 0 auto; }
   .hero { padding-top: 32px; }
   /* phones: brand and toggle share the first row, the page links wrap below */
@@ -162,6 +155,54 @@ footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 2
 @media (max-width: 860px) { .app-cmd { grid-template-columns: 1fr; gap: 6px; } }
 /* phones: the command gets the full width, its Copy button sits underneath */
 @media (max-width: 600px) { .cmd { flex-direction: column; align-items: stretch; } .cmd .copy { align-self: flex-end; } }
+
+/* tabs: the install box (Terminal / Download) */
+[role="tab"] { font: inherit; cursor: pointer; background: none; color: var(--text-2); }
+[role="tab"]:hover, [role="tab"][aria-selected="true"] { color: var(--text-1); }
+[role="tab"]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 14px; border-bottom: 1px solid var(--border); }
+.tabs [role="tab"] { display: flex; align-items: center; gap: 8px; padding: 4px 10px 10px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; font-weight: 700; font-size: 1.05rem; }
+.tabs [role="tab"][aria-selected="true"] { border-bottom-color: var(--accent); }
+.tabs svg { width: 22px; height: 22px; flex: none; color: var(--accent); }
+.install-pane .steps { margin-top: 10px; }
+.os-steps + .os-steps { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+.os-steps h3 { margin: 0 0 6px; font-size: 1.1rem; }
+.install-after { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.95rem; color: var(--text-2); }
+.install-after p { margin: 0 0 6px; }
+
+/* features as a bento grid: every feature visible at once, nothing to click or scroll through */
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; padding: 40px 0; border-top: 1px solid var(--border); }
+.c12 { grid-column: span 12; } .c7 { grid-column: span 7; } .c6 { grid-column: span 6; } .c5 { grid-column: span 5; } .c4 { grid-column: span 4; }
+.tile { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--border); border-radius: 20px; background: radial-gradient(70% 180px at 50% 0, color-mix(in srgb, var(--accent) 7%, transparent), transparent), var(--bg-1); transition: border-color 0.3s; }
+/* a glow under the pointer; site.js feeds it --mx and --my */
+.tile::before { content: ""; position: absolute; inset: 0; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0), color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.tile:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.tile:hover::before { opacity: 1; }
+.tile > * { position: relative; }
+.tile h2 { font-size: 1.4rem; margin: 0 0 6px; }
+.tile-text p { margin: 0; color: var(--text-2); font-size: 1.05rem; max-width: 34em; }
+.tile-text code, .tile-text kbd { white-space: nowrap; }
+.tile-shot { flex: 1; display: grid; place-items: center; margin-top: 20px; }
+.tile-shot > * { min-width: 0; max-width: 100%; }
+.tile-shot img { max-height: 360px; max-width: 100%; width: auto; height: auto; margin: 0 auto; }
+.tile.high .tile-shot img { max-height: 440px; }
+.tile .demo { background: var(--bg-0); margin: 0; }
+/* text beside the shot instead of above it */
+.tile.side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: center; }
+.tile.side .tile-shot { margin-top: 0; }
+/* site.js adds this over the whole tile, so a click anywhere on the card opens its shot full size */
+.zoom { position: absolute; inset: 0; padding: 0; border: 0; border-radius: inherit; background: none; cursor: zoom-in; }
+.zoom:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.zoom-dialog { padding: 0; border: 0; background: none; max-width: none; max-height: none; overflow: visible; cursor: zoom-out; }
+.zoom-dialog::backdrop { background: rgb(0 0 0 / 0.8); }
+.zoom-dialog img { max-width: 92vw; max-height: 86vh; width: auto; height: auto; }
+.zoom-dialog .dialog-close { position: fixed; top: 16px; right: 16px; }
+@media (prefers-reduced-motion: reduce) { .tile, .tile::before { transition: none; } }
+@media (max-width: 860px) {
+  .bento > * { grid-column: 1 / -1; }
+  .tile.side { display: flex; }
+  .tile.side .tile-shot { margin-top: 20px; }
+}
 
 /* "Read the script" dialog */
 .script-dialog { width: min(820px, calc(100% - 32px)); max-height: 85vh; padding: 0; color: var(--text-1); background: var(--bg-1); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 24px 80px rgb(0 0 0 / 0.45); }
