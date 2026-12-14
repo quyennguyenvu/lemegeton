@@ -59,12 +59,14 @@
   }
   document.addEventListener('DOMContentLoaded', () => {
     for (const tab of document.querySelectorAll('[role="tab"][aria-selected="true"]')) select(tab);
-    // The one-line installer is Mac only: on Windows, open the marked tab and put the marked steps first.
+    // The one-line installer is Mac only: on Windows, open the marked tab, put the marked steps first,
+    // and send the marked links to their Windows steps.
     if (/Windows/.test(navigator.userAgent)) {
       for (const el of document.querySelectorAll('[data-windows-first]')) {
         if (el.getAttribute('role') === 'tab') select(el);
         else el.parentElement.prepend(el);
       }
+      for (const a of document.querySelectorAll('[data-windows-href]')) a.href = a.dataset.windowsHref;
     }
     selectHash();
     // A feature tile with a screenshot gets a button over the whole card that opens the shot full size.
@@ -100,17 +102,26 @@
   // Just enough shell highlighting for install.sh. Leftmost match wins, so a quote or # inside a string stays string.
   const TOKEN = /(?<=^|\s)#.*$|'[^']*'|"(?:[^"\\]|\\.)*"|\$\{[^}]*\}|\$\(|\$\w+|\$[#?@*!$]|\b(?:if|then|else|elif|fi|case|esac|in|for|while|until|do|done|set|trap|exit|return|local)\b|\|\||&&|[|;&]/gm;
   const kind = (t) => (t[0] === '#' ? 'c' : t[0] === "'" || t[0] === '"' ? 's' : t[0] === '$' ? 'v' : /\w/.test(t[0]) ? 'k' : 'o');
-  function highlight(code, line) {
+  // [class or null, text] pairs that join back into the line. scripts/test-highlight.js runs this function.
+  function split(line) {
+    const out = [];
     let at = 0;
     for (const m of line.matchAll(TOKEN)) {
-      code.append(line.slice(at, m.index));
-      const span = document.createElement('span');
-      span.className = kind(m[0]);
-      span.textContent = m[0];
-      code.append(span);
+      if (m.index > at) out.push([null, line.slice(at, m.index)]);
+      out.push([kind(m[0]), m[0]]);
       at = m.index + m[0].length;
     }
-    code.append(line.slice(at));
+    if (at < line.length) out.push([null, line.slice(at)]);
+    return out;
+  }
+  function highlight(code, line) {
+    for (const [cls, text] of split(line)) {
+      if (!cls) { code.append(text); continue; }
+      const span = document.createElement('span');
+      span.className = cls;
+      span.textContent = text;
+      code.append(span);
+    }
   }
 
   let dialog, mouseOpener;

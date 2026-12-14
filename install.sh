@@ -4,6 +4,7 @@
 # Downloaded by curl, the app carries no quarantine flag, so macOS opens it without the
 # "Apple could not verify" block. The installer is checked against the release's SHA256SUMS.txt.
 # LEMEGETON_DIR picks another install folder; LEMEGETON_OPEN=0 skips opening the app (both for testing).
+{ # The shell reads up to the closing brace before it runs anything, so a cut-off download runs nothing.
 set -eu
 
 fail() { printf 'lemegeton: %s\n' "$1" >&2; exit 1; }
@@ -18,47 +19,36 @@ esac
 [ "$(uname -s)" = Darwin ] || fail "this installer is for macOS; on Windows use the Download button at https://lemegeton.app/$app/"
 
 # Goetia ships one installer per Mac chip; Agares and Vassago ship one for both.
+# sysctl, not uname -m: under Rosetta, uname says x86_64 on an Apple Silicon Mac.
 want='.dmg'
 if [ "$app" = goetia ]; then
-  case "$(uname -m)" in arm64) want='-arm64.dmg' ;; *) want='-x64.dmg' ;; esac
+  if [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = 1 ]; then want='-arm64.dmg'; else want='-x64.dmg'; fi
 fi
 
 tmp=$(mktemp -d)
 mnt="$tmp/mnt"
-cleanup() { hdiutil detach "$mnt" -quiet 2>/dev/null || true; rm -rf "$tmp"; }
-trap cleanup EXIT INT TERM
+cleanup() { hdiutil detach "$mnt" -quiet 2>/dev/null || true; rm -rf "$tmp" ${new:+"$new"}; }
+trap cleanup EXIT
+# An interrupt must exit, or the script runs on after cleanup.
+trap 'exit 130' INT TERM
 
+# The release's checksum list names its installers, so it also says which file is the latest.
+# This address has no hourly limit, unlike GitHub's API.
+base="https://github.com/quyennguyenvu/$app/releases/latest/download"
 printf 'Finding the latest %s...\n' "$name"
-curl -fsSL -H 'Accept: application/vnd.github+json' -o "$tmp/release.json" \
-  "https://api.github.com/repos/quyennguyenvu/$app/releases/latest" \
-  || fail "could not reach GitHub (offline, or rate-limited: try again in an hour)"
-field() { plutil -extract "$1" raw -o - "$tmp/release.json" 2>/dev/null; }
-
-tag=$(field tag_name) || fail "GitHub's answer had no release"
-file='' url='' sums=''
-i=0
-while n=$(field "assets.$i.name"); do
-  u=$(field "assets.$i.browser_download_url")
-  case "$n" in
-    SHA256SUMS.txt) sums=$u ;;
-    *"$want") [ -z "$file" ] && { file=$n; url=$u; } ;;
-  esac
-  i=$((i + 1))
-done
-[ -n "$url" ] || fail "release $tag has no *$want installer"
-[ -n "$sums" ] || fail "release $tag has no SHA256SUMS.txt, so the download cannot be checked"
-# Only ever fetch from this app's own release repo, whatever the API answered.
-base="https://github.com/quyennguyenvu/$app/releases/download/"
-case "$url" in "$base"*) ;; *) fail "unexpected download address: $url" ;; esac
-case "$sums" in "$base"*) ;; *) fail "unexpected checksum address: $sums" ;; esac
+curl -fsSL -o "$tmp/SHA256SUMS.txt" "$base/SHA256SUMS.txt" \
+  || fail "could not get the latest release's SHA256SUMS.txt (offline, or the release has none)"
+file='' expected=''
+while read -r sum f || [ -n "$sum" ]; do
+  f=${f#\*}
+  case "$f" in *"$want") file=$f expected=$sum; break ;; esac
+done < "$tmp/SHA256SUMS.txt"
+[ -n "$file" ] || fail "the latest release lists no *$want installer"
 case "$file" in */*|.*) fail "unexpected file name: $file" ;; esac
 
-printf 'Downloading %s %s...\n' "$name" "$tag"
-curl -fL --progress-bar -o "$tmp/$file" "$url" || fail "download failed"
-curl -fsSL -o "$tmp/SHA256SUMS.txt" "$sums" || fail "could not download SHA256SUMS.txt"
-expected=$(awk -v f="$file" '$2 == f || $2 == "*" f { print $1 }' "$tmp/SHA256SUMS.txt")
+printf 'Downloading %s...\n' "$file"
+curl -fL --progress-bar -o "$tmp/$file" "$base/$file" || fail "download failed"
 actual=$(shasum -a 256 "$tmp/$file" | awk '{ print $1 }')
-[ -n "$expected" ] || fail "SHA256SUMS.txt does not list $file"
 [ "$expected" = "$actual" ] || fail "checksum mismatch for $file; nothing was installed"
 
 hdiutil attach "$tmp/$file" -nobrowse -readonly -noautoopen -mountpoint "$mnt" -quiet || fail "could not open $file"
@@ -72,6 +62,11 @@ if [ ! -w "$dir" ]; then
   printf 'No permission for /Applications; installing to %s instead.\n' "$dir"
 fi
 dest="$dir/$name.app"
+new="$dest.new"
+
+# Copy beside the old app first: a failed copy must leave it untouched.
+rm -rf "$new"
+ditto "$mnt/$name.app" "$new" || fail "could not copy $name.app to $dir"
 
 # Quit only a copy running from the bundle being replaced, and wait for it to go.
 if pkill -f "$dest/Contents/MacOS/" 2>/dev/null; then
@@ -79,12 +74,12 @@ if pkill -f "$dest/Contents/MacOS/" 2>/dev/null; then
   n=0
   while pgrep -f "$dest/Contents/MacOS/" >/dev/null && [ "$n" -lt 50 ]; do sleep 0.2; n=$((n + 1)); done
 fi
-rm -rf "$dest"
-ditto "$mnt/$name.app" "$dest" || fail "could not copy $name.app to $dir"
+rm -rf "$dest" && mv "$new" "$dest" || fail "could not replace $dest"
 xattr -dr com.apple.quarantine "$dest" 2>/dev/null || true
 
-printf '%s %s is installed in %s.\n' "$name" "$tag" "$dir"
+printf '%s is installed in %s.\n' "${file%.dmg}" "$dir"
 case "$app" in
   agares|vassago) printf 'On first launch, turn %s on under System Settings > Privacy & Security > Accessibility.\n' "$name" ;;
 esac
 [ "${LEMEGETON_OPEN:-1}" = 0 ] || open "$dest"
+}

@@ -23,12 +23,15 @@ The site for [Goetia](https://github.com/quyennguyenvu/goetia), [Agares](https:/
 ```bash
 node scripts/test-download.js
 node scripts/test-highlight.js
+bash scripts/test-install.sh
 bash scripts/check-links.sh
 python3 -m http.server 8765   # then open http://localhost:8765/
 LEMEGETON_DIR=$(mktemp -d) LEMEGETON_OPEN=0 sh install.sh vassago   # installer, into a throwaway folder
 ```
 
-The tests cover which release file each button picks, and that the script dialog's highlighter keeps every character of `install.sh`. The link check needs every local file to exist and every remote link to answer 200. Preview through the server: `download.js` is a module and does not load from `file://`.
+The tests cover which release file each button picks, that the script dialog's highlighter keeps every character of `install.sh`, and that the installer refuses a download with a wrong checksum, keeps the old app when the copy fails or the script arrives cut off, and picks Goetia's build by the Mac's chip. The installer test needs a Mac and runs offline against a fake release. The link check needs every local file to exist, every `#anchor` to have its id, and every remote link to answer 200. Preview through the server: `download.js` is a module and does not load from `file://`.
+
+GitHub Actions runs the tests and the link check on every push (`.github/workflows/check.yml`). A failure is reported but does not stop Pages from publishing `main`.
 
 ## Publish
 

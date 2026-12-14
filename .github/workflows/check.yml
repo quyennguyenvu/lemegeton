@@ -1,0 +1,13 @@
+# Runs the README's checks on every push. It only reports: Pages publishes main either way.
+name: check
+on: push
+jobs:
+  check:
+    runs-on: macos-latest # install.sh needs hdiutil and ditto
+    steps:
+      - uses: actions/checkout@v5
+      - run: sh -n install.sh
+      - run: node scripts/test-download.js
+      - run: node scripts/test-highlight.js
+      - run: bash scripts/test-install.sh
+      - run: bash scripts/check-links.sh

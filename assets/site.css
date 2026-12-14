@@ -21,7 +21,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
   margin: 0; color: var(--text-1);
   background: radial-gradient(1100px 520px at 50% -160px, var(--glow), transparent 70%) no-repeat, var(--bg-0);
