@@ -10,6 +10,7 @@
 <script src="../assets/site.js"></script>
 <link rel="stylesheet" href="../assets/site.css">
 <script type="module" src="../assets/download.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "700383c7f367479b955adfe9d383f1d1"}'></script>
 </head>
 <body>
 <div class="wrap">
@@ -32,6 +33,7 @@
           <li>Your own limits and hotkey</li>
           <li>Paste without formatting</li>
           <li>Skips password-manager secrets</li>
+          <li><kbd>⇧⌘C</kbd> copies a secret without recording it</li>
           <li>Survives a restart</li>
           <li>Nothing you copy leaves your Mac</li>
         </ul>
@@ -94,6 +96,13 @@
         </div>
         <div class="tile-shot"><img class="frame cutout" src="../assets/vassago-list-search.png" alt="The list after typing don hang, narrowed to the one clip that starts with Đơn hàng" width="672" height="134" loading="lazy"></div>
       </article>
+      <article class="tile c12 side">
+        <div class="tile-text">
+          <h2>Copy a secret without recording it</h2>
+          <p>Press <kbd>⇧⌘C</kbd> in place of <kbd>⌘C</kbd> for a password on a page or a token in a terminal. It pastes as usual, but never enters the history or touches the disk. A crossed-out eye in the menu bar says so.</p>
+        </div>
+        <div class="tile-shot"><img class="frame" src="../assets/vassago-copy-private.png" alt="The menu bar during a private copy: Vassago's item shows a crossed-out eye" width="320" height="48" loading="lazy"></div>
+      </article>
       <article class="tile c5">
         <div class="tile-text">
           <h2>It tells you why</h2>
@@ -125,7 +134,7 @@
       <a href="../goetia/">Goetia</a>
       <a href="../agares/">Agares</a>
     </nav>
-    No telemetry, ever.
+    The apps send no telemetry, ever. This site counts page views with Cloudflare Web Analytics, without cookies.
   </footer>
 </div>
 </body>
