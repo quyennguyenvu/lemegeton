@@ -3,7 +3,8 @@
 #   curl -fsSL https://lemegeton.app/install.sh | sh -s agares
 # Downloaded by curl, the app carries no quarantine flag, so macOS opens it without the
 # "Apple could not verify" block. The installer is checked against the release's SHA256SUMS.txt.
-# LEMEGETON_DIR picks another install folder; LEMEGETON_OPEN=0 skips opening the app (both for testing).
+# LEMEGETON_DIR picks another install folder; LEMEGETON_OPEN=0 skips opening the app (both for testing,
+# and for the apps' own updaters, which run a copy of this script and also set LEMEGETON_HOLD).
 { # The shell reads up to the closing brace before it runs anything, so a cut-off download runs nothing.
 set -eu
 
@@ -68,13 +69,40 @@ new="$dest.new"
 rm -rf "$new"
 ditto "$mnt/$name.app" "$new" || fail "could not copy $name.app to $dir"
 
-# Quit only a copy running from the bundle being replaced, and wait for it to go.
+# An update must be signed like the app it replaces: the checksum comes from the same release as the
+# installer, so it cannot show who made it. Only a requirement the app's signer wrote is compared. One that
+# codesign made up, marked "#", as for an app signed ad hoc, names that build alone.
+if [ -d "$dest" ]; then
+  req=$(codesign -d -r- "$dest" 2>/dev/null | sed -n 's/^designated => //p')
+  [ -z "$req" ] || codesign --verify --strict -R="$req" "$new" 2>/dev/null \
+    || fail "the new $name is not signed like the one installed; nothing was replaced"
+fi
+
+# An app that updates itself copies the new version first and lets its user pick the moment:
+# wait for the file LEMEGETON_HOLD names. If the app is quit instead, install without opening it.
+# -a: an app that runs this script itself is its ancestor, which pgrep leaves out otherwise.
+if [ -n "${LEMEGETON_HOLD:-}" ]; then
+  printf 'Ready to install.\n'
+  while [ ! -e "$LEMEGETON_HOLD" ] && pgrep -fa "$dest/Contents/MacOS/" >/dev/null; do sleep 0.5; done
+  [ -e "$LEMEGETON_HOLD" ] || LEMEGETON_OPEN=0
+fi
+
+# Quit only a copy running from the bundle being replaced, and wait for it to go. pkill spares its own
+# ancestors, so an app that runs this script itself stays up, and opens the new copy once this ends.
+quit=''
 if pkill -f "$dest/Contents/MacOS/" 2>/dev/null; then
+  quit=1
   printf 'Quitting the running %s...\n' "$name"
   n=0
   while pgrep -f "$dest/Contents/MacOS/" >/dev/null && [ "$n" -lt 50 ]; do sleep 0.2; n=$((n + 1)); done
 fi
-rm -rf "$dest" && mv "$new" "$dest" || fail "could not replace $dest"
+rm -rf "$dest" && mv "$new" "$dest" || {
+  # The app was quit for this. Where it is still in place it is opened again, not left closed without a word.
+  if [ -n "$quit" ] && [ "${LEMEGETON_OPEN:-1}" != 0 ] && [ -x "$dest/Contents/MacOS/$name" ]; then
+    open "$dest" 2>/dev/null || true
+  fi
+  fail "could not replace $dest"
+}
 xattr -dr com.apple.quarantine "$dest" 2>/dev/null || true
 
 printf '%s is installed in %s.\n' "${file%.dmg}" "$dir"
