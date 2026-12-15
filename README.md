@@ -31,7 +31,7 @@ LEMEGETON_DIR=$(mktemp -d) LEMEGETON_OPEN=0 sh install.sh vassago   # installer,
 
 The tests cover which release file each button picks, that the script dialog's highlighter keeps every character of `install.sh`, and that the installer refuses a download with a wrong checksum, keeps the old app when the copy fails or the script arrives cut off, and picks Goetia's build by the Mac's chip. The installer test needs a Mac and runs offline against a fake release. The link check needs every local file to exist, every `#anchor` to have its id, and every remote link to answer 200. Preview through the server: `download.js` is a module and does not load from `file://`.
 
-GitHub Actions runs the tests and the link check on every push (`.github/workflows/check.yml`). A failure is reported but does not stop Pages from publishing `main`.
+GitHub Actions runs the Node tests and the link check on every push (`.github/workflows/check.yml`), and the installer test on a Mac runner when the installer changes (`.github/workflows/check-installer.yml`). A failure is reported but does not stop Pages from publishing `main`.
 
 ## Publish
 

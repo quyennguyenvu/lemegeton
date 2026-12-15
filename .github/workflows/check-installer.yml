@@ -1,0 +1,11 @@
+# The installer test needs a Mac, and GitHub's Mac runners can be scarce, so it runs only when the installer changes.
+name: check installer
+on:
+  push:
+    paths: [install.sh, scripts/test-install.sh, .github/workflows/check-installer.yml]
+jobs:
+  check:
+    runs-on: macos-latest # install.sh needs hdiutil and ditto
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash scripts/test-install.sh
