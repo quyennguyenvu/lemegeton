@@ -1,11 +1,36 @@
-// Loaded in <head> so a saved theme applies before first paint. No saved theme means follow the system.
+// Loaded in <head> so a saved theme and language apply before first paint. No saved theme means follow the system.
 (() => {
   const root = document.documentElement;
+  let lang;
   try {
     const saved = localStorage.getItem('theme');
     if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+    lang = localStorage.getItem('lang');
   } catch {}
+  // A saved language wins; without one, Vietnamese when the system is, English for any other.
+  // scripts/test-lang.js runs this function.
+  function pickLang(saved, system) {
+    if (saved === 'en' || saved === 'vi') return saved;
+    return /^vi\b/i.test(system) ? 'vi' : 'en';
+  }
+  // CSS shows the text marked with the language on <html>. alt and aria-label can't hold both,
+  // so they carry the English, with the Vietnamese in data-vi.
+  function setLang(to) {
+    root.lang = to;
+    for (const el of document.querySelectorAll('[data-vi]')) {
+      const attr = el.hasAttribute('alt') ? 'alt' : 'aria-label';
+      el.dataset.en ??= el.getAttribute(attr);
+      el.setAttribute(attr, to === 'vi' ? el.dataset.vi : el.dataset.en);
+    }
+  }
+  setLang(pickLang(lang, navigator.language));
+  const both = (en, vi) => `<span lang="en">${en}</span><span lang="vi">${vi}</span>`;
   document.addEventListener('click', (e) => {
+    if (e.target.closest('.lang-toggle')) {
+      setLang(root.lang === 'vi' ? 'en' : 'vi');
+      try { localStorage.setItem('lang', root.lang); } catch {}
+      return;
+    }
     if (e.target.closest('.theme-toggle')) {
       const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
       root.dataset.theme = dark ? 'light' : 'dark';
@@ -34,8 +59,8 @@
     const btn = e.target.closest('.copy');
     if (!btn) return;
     navigator.clipboard?.writeText(btn.previousElementSibling.textContent).then(() => {
-      btn.textContent = 'Copied';
-      setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+      btn.innerHTML = both('Copied', 'Đã sao chép');
+      setTimeout(() => { btn.innerHTML = both('Copy', 'Sao chép'); }, 1500);
     }, () => {});
   });
 
@@ -75,9 +100,13 @@
       const zoomer = document.createElement('button');
       zoomer.type = 'button';
       zoomer.className = 'zoom';
-      zoomer.setAttribute('aria-label', `${tile.querySelector('h2').textContent}: view the screenshot full size`);
+      const title = (l) => tile.querySelector(`h2 [lang="${l}"]`).textContent;
+      zoomer.setAttribute('aria-label', `${title('en')}: view the screenshot full size`);
+      zoomer.dataset.vi = `${title('vi')}: xem ảnh chụp ở kích thước đầy đủ`;
       tile.append(zoomer);
     }
+    // The first call ran in <head>, before any element with data-vi existed.
+    setLang(root.lang);
   });
   addEventListener('hashchange', selectHash);
   // The glow on a feature tile follows the pointer.
@@ -132,9 +161,9 @@
       dialog.className = 'script-dialog';
       dialog.setAttribute('aria-labelledby', 'script-title');
       dialog.innerHTML = '<div class="script-box"><div class="script-head"><h2 id="script-title">install.sh</h2>'
-        + '<button class="dialog-close" type="button" aria-label="Close">Close</button></div>'
+        + `<button class="dialog-close" type="button">${both('Close', 'Đóng')}</button></div>`
         + '<pre><code></code></pre>'
-        + '<p class="muted">This is the whole installer. <a class="script-view">View on GitHub</a></p></div>';
+        + `<p class="muted">${both('This is the whole installer.', 'Đây là toàn bộ trình cài đặt.')} <a class="script-view">${both('View on GitHub', 'Xem trên GitHub')}</a></p></div>`;
       dialog.querySelector('.script-view').href = viewUrl;
       // A click on the backdrop lands on the dialog itself, outside .script-box.
       dialog.addEventListener('click', (ev) => {
@@ -146,14 +175,14 @@
     }
     const code = dialog.querySelector('code');
     if (!code.dataset.loaded) {
-      code.textContent = 'Loading...';
+      code.innerHTML = both('Loading...', 'Đang tải...');
       fetch(src)
         .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
         .then((text) => {
           code.textContent = '';
           for (const line of text.replace(/\n$/, '').split('\n')) highlight(code, line + '\n');
           code.dataset.loaded = '1';
-        }, () => { code.textContent = 'Could not load the script here. Use "View on GitHub" below.'; });
+        }, () => { code.innerHTML = both('Could not load the script here. Use "View on GitHub" below.', 'Không tải được tập lệnh ở đây. Hãy dùng "Xem trên GitHub" bên dưới.'); });
     }
     dialog.showModal();
   }
@@ -164,7 +193,7 @@
     if (!zoom) {
       zoom = document.createElement('dialog');
       zoom.className = 'zoom-dialog';
-      zoom.innerHTML = '<button class="dialog-close" type="button" aria-label="Close">Close</button><img alt="">';
+      zoom.innerHTML = `<button class="dialog-close" type="button">${both('Close', 'Đóng')}</button><img alt="">`;
       // Anything closes it: the backdrop, the picture or the button.
       zoom.addEventListener('click', () => zoom.close());
       zoom.addEventListener('close', () => mouseOpener?.blur());

@@ -14,19 +14,26 @@
 </head>
 <body>
 <div class="wrap">
-  <nav class="nav" aria-label="Site">
+  <nav class="nav" aria-label="Site" data-vi="Trang web">
     <a class="home" href="./"><img src="assets/lemegeton-icon.svg" alt="" width="28" height="28">Lemegeton</a>
     <a href="goetia/">Goetia</a>
     <a href="agares/">Agares</a>
     <a href="vassago/">Vassago</a>
-    <a class="quiet" href="#support">Support</a>
-    <button class="theme-toggle" type="button" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <a class="quiet" href="#support"><span lang="en">Support</span><span lang="vi">Ủng hộ</span></a>
+    <button class="lang-toggle" type="button" aria-label="English / Tiếng Việt"><span lang="en">VI</span><span lang="vi">EN</span></button>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" data-vi="Bật hoặc tắt giao diện tối"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   </nav>
 
   <header class="hero">
     <h1>Lemegeton</h1>
-    <p class="lead">Small tools for macOS and Windows. Local only: no account, no telemetry.</p>
-    <p class="muted">Named after the Lesser Key of Solomon, the book where these spirits are listed.</p>
+    <p class="lead">
+      <span lang="en">Small tools for macOS and Windows. Local only: no account, no telemetry.</span>
+      <span lang="vi">Những công cụ nhỏ cho macOS và Windows. Chỉ chạy trên máy bạn: không tài khoản, không gửi dữ liệu sử dụng.</span>
+    </p>
+    <p class="muted">
+      <span lang="en">Named after the Lesser Key of Solomon, the book where these spirits are listed.</span>
+      <span lang="vi">Đặt tên theo Chìa khóa nhỏ của Solomon (Lesser Key of Solomon), cuốn sách ghi tên các linh thể này.</span>
+    </p>
   </header>
 
   <main>
@@ -34,94 +41,128 @@
       <article class="card">
         <h2><img class="app-icon" src="assets/goetia-icon.svg" alt="" width="40" height="40">Goetia</h2>
         <a class="shot" href="goetia/" tabindex="-1">
-          <div class="pair"><img class="shot-light" src="assets/goetia-welcome-light.png" alt="Goetia's Home screen" width="1600" height="980"><img class="shot-dark" src="assets/goetia-welcome-dark.png" alt="Goetia's Home screen" width="1600" height="980" loading="lazy"></div>
+          <div class="pair"><img class="shot-light" src="assets/goetia-welcome-light.png" alt="Goetia's Home screen" data-vi="Màn hình Home của Goetia" width="1600" height="980"><img class="shot-dark" src="assets/goetia-welcome-dark.png" alt="Goetia's Home screen" data-vi="Màn hình Home của Goetia" width="1600" height="980" loading="lazy"></div>
         </a>
-        <p>Every chat app in one window, and nothing but the chat.</p>
+        <p>
+          <span lang="en">Every chat app in one window, and nothing but the chat.</span>
+          <span lang="vi">Mọi ứng dụng chat trong một cửa sổ, và chỉ có chat mà thôi.</span>
+        </p>
         <p class="muted">macOS · Windows</p>
         <p class="actions">
-          <a class="btn primary" href="#install" data-windows-href="goetia/#install">Install</a>
-          <a href="goetia/">Learn more →</a>
+          <a class="btn primary" href="#install" data-windows-href="goetia/#install"><span lang="en">Install</span><span lang="vi">Cài đặt</span></a>
+          <a href="goetia/"><span lang="en">Learn more →</span><span lang="vi">Tìm hiểu thêm →</span></a>
         </p>
       </article>
 
       <article class="card">
         <h2><img class="app-icon" src="assets/agares-icon.svg" alt="" width="40" height="40">Agares</h2>
         <a class="shot" href="agares/" tabindex="-1">
-          <img src="assets/agares-panel-on.png" alt="The Agares panel with Vietnamese on" width="840" height="1490">
+          <img src="assets/agares-panel-on.png" alt="The Agares panel with Vietnamese on" data-vi="Bảng Agares khi đang bật tiếng Việt" width="840" height="1490">
         </a>
-        <p>Vietnamese Telex with no underline. Type <code>tieengs</code>, get <code>tiếng</code>.</p>
+        <p>
+          <span lang="en">Vietnamese Telex with no underline. Type <code>tieengs</code>, get <code>tiếng</code>.</span>
+          <span lang="vi">Gõ tiếng Việt kiểu Telex, không gạch chân. Gõ <code>tieengs</code>, ra <code>tiếng</code>.</span>
+        </p>
         <p class="muted">macOS 13+</p>
         <p class="actions">
-          <a class="btn primary" href="#install">Install</a>
-          <a href="agares/">Learn more →</a>
+          <a class="btn primary" href="#install"><span lang="en">Install</span><span lang="vi">Cài đặt</span></a>
+          <a href="agares/"><span lang="en">Learn more →</span><span lang="vi">Tìm hiểu thêm →</span></a>
         </p>
       </article>
 
       <article class="card">
         <h2><img class="app-icon" src="assets/vassago-icon.svg" alt="" width="40" height="40">Vassago</h2>
         <a class="shot" href="vassago/" tabindex="-1">
-          <img src="assets/vassago-panel.png" alt="The Vassago panel" width="840" height="1514">
+          <img src="assets/vassago-panel.png" alt="The Vassago panel" data-vi="Bảng Vassago" width="840" height="1514">
         </a>
-        <p>A clipboard history. Copy many things, then paste each one where it belongs.</p>
+        <p>
+          <span lang="en">A clipboard history. Copy many things, then paste each one where it belongs.</span>
+          <span lang="vi">Lịch sử clipboard. Sao chép nhiều thứ, rồi dán từng thứ vào đúng chỗ.</span>
+        </p>
         <p class="muted">macOS 13+</p>
         <p class="actions">
-          <a class="btn primary" href="#install">Install</a>
-          <a href="vassago/">Learn more →</a>
+          <a class="btn primary" href="#install"><span lang="en">Install</span><span lang="vi">Cài đặt</span></a>
+          <a href="vassago/"><span lang="en">Learn more →</span><span lang="vi">Tìm hiểu thêm →</span></a>
         </p>
       </article>
     </div>
 
     <section id="install" class="panel">
-      <h2 class="install-label big"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Install in one line</h2>
-      <p>Open Terminal (⌘Space, type Terminal), paste the line for your app and press Return. It downloads the latest version, checks it, puts it in Applications and opens it, with no warning to click through. Mac only. <a class="read-script" href="https://github.com/quyennguyenvu/lemegeton/blob/main/install.sh" data-src="install.sh">Read the script</a></p>
-      <div class="app-cmd"><span class="app-cmd-name"><img src="assets/goetia-icon.svg" alt="" width="28" height="28">Goetia</span><div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s goetia</code><button class="copy primary" type="button">Copy</button></div></div>
-      <div class="app-cmd"><span class="app-cmd-name"><img src="assets/agares-icon.svg" alt="" width="28" height="28">Agares</span><div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s agares</code><button class="copy primary" type="button">Copy</button></div></div>
-      <div class="app-cmd"><span class="app-cmd-name"><img src="assets/vassago-icon.svg" alt="" width="28" height="28">Vassago</span><div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s vassago</code><button class="copy primary" type="button">Copy</button></div></div>
+      <h2 class="install-label big"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Install in one line</span><span lang="vi">Cài đặt bằng một dòng lệnh</span></h2>
+      <p>
+        <span lang="en">Open Terminal (⌘Space, type Terminal), paste the line for your app and press Return. It downloads the latest version, checks it, puts it in Applications and opens it, with no warning to click through. Mac only.</span>
+        <span lang="vi">Mở Terminal (⌘Space, gõ Terminal), dán dòng lệnh của ứng dụng bạn chọn rồi nhấn Return. Lệnh này tải bản mới nhất, kiểm tra, đặt vào thư mục Ứng dụng (Applications) và mở lên, không có cảnh báo nào phải bấm qua. Chỉ dành cho Mac.</span>
+        <a class="read-script" href="https://github.com/quyennguyenvu/lemegeton/blob/main/install.sh" data-src="install.sh"><span lang="en">Read the script</span><span lang="vi">Đọc tập lệnh</span></a>
+      </p>
+      <div class="app-cmd"><span class="app-cmd-name"><img src="assets/goetia-icon.svg" alt="" width="28" height="28">Goetia</span><div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s goetia</code><button class="copy primary" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div></div>
+      <div class="app-cmd"><span class="app-cmd-name"><img src="assets/agares-icon.svg" alt="" width="28" height="28">Agares</span><div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s agares</code><button class="copy primary" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div></div>
+      <div class="app-cmd"><span class="app-cmd-name"><img src="assets/vassago-icon.svg" alt="" width="28" height="28">Vassago</span><div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s vassago</code><button class="copy primary" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div></div>
       <div class="dmg">
-        <h3>Or download the .dmg</h3>
-        <p>The apps aren't notarized by Apple yet, so a downloaded copy needs one extra step before it opens. Do both:</p>
+        <h3><span lang="en">Or download the .dmg</span><span lang="vi">Hoặc tải tệp .dmg</span></h3>
+        <p>
+          <span lang="en">The apps aren't notarized by Apple yet, so a downloaded copy needs one extra step before it opens. Do both:</span>
+          <span lang="vi">Các ứng dụng chưa được Apple công chứng (notarize), nên bản tải về cần thêm một bước mới mở được. Hãy làm cả hai bước:</span>
+        </p>
         <ol class="steps big-steps">
-          <li><strong>Download and install.</strong>
-            <p class="actions"><a class="btn ghost" data-repo="agares" data-asset="mac" href="https://github.com/quyennguyenvu/agares/releases/latest">Agares</a> <a class="btn ghost" data-repo="vassago" data-asset="mac" href="https://github.com/quyennguyenvu/vassago/releases/latest">Vassago</a> <a class="btn ghost" href="goetia/#install">Goetia (Mac or Windows)</a></p>
-            <p>Open the <code>.dmg</code> and drag the app onto Applications.</p>
+          <li><strong><span lang="en">Download and install.</span><span lang="vi">Tải về và cài đặt.</span></strong>
+            <p class="actions"><a class="btn ghost" data-repo="agares" data-asset="mac" href="https://github.com/quyennguyenvu/agares/releases/latest">Agares</a> <a class="btn ghost" data-repo="vassago" data-asset="mac" href="https://github.com/quyennguyenvu/vassago/releases/latest">Vassago</a> <a class="btn ghost" href="goetia/#install"><span lang="en">Goetia (Mac or Windows)</span><span lang="vi">Goetia (Mac hoặc Windows)</span></a></p>
+            <p>
+              <span lang="en">Open the <code>.dmg</code> and drag the app onto Applications.</span>
+              <span lang="vi">Mở tệp <code>.dmg</code> và kéo ứng dụng vào thư mục Ứng dụng (Applications).</span>
+            </p>
           </li>
-          <li><strong>Allow it once.</strong> Open the app. macOS says it was "Not Opened": click <strong>Done</strong>, not Move to Trash. Then either:
+          <li>
+            <span lang="en"><strong>Allow it once.</strong> Open the app. macOS says it was "Not Opened": click <strong>Done</strong>, not Move to Trash. Then either:</span>
+            <span lang="vi"><strong>Cho phép một lần.</strong> Mở ứng dụng. macOS báo ứng dụng "chưa được mở" (Not Opened): bấm <strong>Xong</strong> (Done), đừng bấm Chuyển vào Thùng rác (Move to Trash). Sau đó làm một trong hai cách:</span>
           <ul class="either">
-            <li>open System Settings → Privacy &amp; Security, scroll to Security, click <strong>Open Anyway</strong>, then <strong>Open</strong>; or</li>
-            <li>paste the line for your app into Terminal:
-            <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Goetia.app</code><button class="copy" type="button">Copy</button></div>
-            <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Agares.app</code><button class="copy" type="button">Copy</button></div>
-            <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Vassago.app</code><button class="copy" type="button">Copy</button></div></li>
+            <li>
+              <span lang="en">open System Settings → Privacy &amp; Security, scroll to Security, click <strong>Open Anyway</strong>, then <strong>Open</strong>; or</span>
+              <span lang="vi">mở Cài đặt hệ thống (System Settings) → Quyền riêng tư &amp; Bảo mật (Privacy &amp; Security), cuộn xuống mục Bảo mật (Security), bấm <strong>Vẫn mở</strong> (Open Anyway), rồi <strong>Mở</strong> (Open); hoặc</span>
+            </li>
+            <li><span lang="en">paste the line for your app into Terminal:</span><span lang="vi">dán dòng lệnh của ứng dụng bạn chọn vào Terminal:</span>
+            <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Goetia.app</code><button class="copy" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div>
+            <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Agares.app</code><button class="copy" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div>
+            <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Vassago.app</code><button class="copy" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div></li>
           </ul>
         </li>
         </ol>
-        <p class="muted">Agares and Vassago also need to be turned on under System Settings → Privacy &amp; Security → Accessibility, whichever way you install them.</p>
+        <p class="muted">
+          <span lang="en">Agares and Vassago also need to be turned on under System Settings → Privacy &amp; Security → Accessibility, whichever way you install them.</span>
+          <span lang="vi">Dù cài theo cách nào, Agares và Vassago còn cần được bật trong Cài đặt hệ thống (System Settings) → Quyền riêng tư &amp; Bảo mật (Privacy &amp; Security) → Trợ năng (Accessibility).</span>
+        </p>
       </div>
     </section>
 
     <section id="support" class="panel support">
-      <img src="assets/vietqr.png" alt="VietQR code for a bank transfer tip" width="180" height="190">
+      <img src="assets/vietqr.png" alt="VietQR code for a bank transfer tip" data-vi="Mã VietQR để chuyển khoản ủng hộ" width="180" height="190">
       <div>
-        <h2>Support</h2>
-        <p>Everything here is free. If an app earns its place on your computer, a tip helps cover the $99/yr Apple Developer ID that removes the first-launch warning.</p>
-        <p class="muted">Scan with any Vietnamese banking app, or transfer by hand:</p>
+        <h2><span lang="en">Support</span><span lang="vi">Ủng hộ</span></h2>
+        <p>
+          <span lang="en">Everything here is free. If an app earns its place on your computer, a tip helps cover the $99/yr Apple Developer ID that removes the first-launch warning.</span>
+          <span lang="vi">Mọi thứ ở đây đều miễn phí. Nếu một ứng dụng xứng đáng có chỗ trên máy bạn, một khoản ủng hộ sẽ giúp trang trải 99 USD/năm cho Apple Developer ID, thứ giúp bỏ cảnh báo ở lần mở đầu tiên.</span>
+        </p>
+        <p class="muted">
+          <span lang="en">Scan with any Vietnamese banking app, or transfer by hand:</span>
+          <span lang="vi">Quét bằng ứng dụng ngân hàng bất kỳ ở Việt Nam, hoặc chuyển khoản thủ công:</span>
+        </p>
         <dl>
-          <dt>Bank</dt><dd>Vietcombank</dd>
-          <dt>Account holder</dt><dd>NGUYEN VU QUYEN</dd>
-          <dt>Account number</dt><dd>0181003601760</dd>
+          <dt><span lang="en">Bank</span><span lang="vi">Ngân hàng</span></dt><dd>Vietcombank</dd>
+          <dt><span lang="en">Account holder</span><span lang="vi">Chủ tài khoản</span></dt><dd>NGUYEN VU QUYEN</dd>
+          <dt><span lang="en">Account number</span><span lang="vi">Số tài khoản</span></dt><dd>0181003601760</dd>
         </dl>
       </div>
     </section>
   </main>
 
   <footer>
-    <nav aria-label="Apps">
+    <nav aria-label="Apps" data-vi="Ứng dụng">
       <a href="goetia/">Goetia</a>
       <a href="agares/">Agares</a>
       <a href="vassago/">Vassago</a>
       <a href="https://github.com/quyennguyenvu">GitHub</a>
     </nav>
-    The apps send no telemetry, ever. This site counts page views with Cloudflare Web Analytics, without cookies.
+    <span lang="en">The apps send no telemetry, ever. This site counts page views with Cloudflare Web Analytics, without cookies.</span>
+    <span lang="vi">Các ứng dụng không bao giờ gửi dữ liệu sử dụng. Trang này đếm lượt xem bằng Cloudflare Web Analytics, không dùng cookie.</span>
   </footer>
 </div>
 </body>

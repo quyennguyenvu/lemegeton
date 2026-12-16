@@ -14,127 +14,165 @@
 </head>
 <body>
 <div class="wrap">
-  <nav class="nav" aria-label="Site">
+  <nav class="nav" aria-label="Site" data-vi="Trang web">
     <a class="home" href="../"><img src="../assets/lemegeton-icon.svg" alt="" width="28" height="28">Lemegeton</a>
     <a href="../goetia/">Goetia</a>
     <a href="../agares/">Agares</a>
     <a href="./" aria-current="page">Vassago</a>
-    <a class="quiet" href="../#support">Support</a>
-    <button class="theme-toggle" type="button" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <a class="quiet" href="../#support"><span lang="en">Support</span><span lang="vi">Ủng hộ</span></a>
+    <button class="lang-toggle" type="button" aria-label="English / Tiếng Việt"><span lang="en">VI</span><span lang="vi">EN</span></button>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" data-vi="Bật hoặc tắt giao diện tối"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   </nav>
 
   <main>
     <header class="app-hero" id="download">
       <div>
         <h1><img class="app-icon" src="../assets/vassago-icon.svg" alt="" width="64" height="64">Vassago</h1>
-        <p class="pitch">Copy many things, then paste each one where it belongs. <kbd>⌃⌘V</kbd> and a digit.</p>
+        <p class="pitch"><span lang="en">Copy many things, then paste each one where it belongs. <kbd>⌃⌘V</kbd> and a digit.</span><span lang="vi">Sao chép nhiều thứ, rồi dán từng thứ vào đúng chỗ. <kbd>⌃⌘V</kbd> và một chữ số.</span></p>
         <ul class="points">
-          <li>Text, images and files</li>
-          <li>Your own limits and hotkey</li>
-          <li>Paste without formatting</li>
-          <li>Skips password-manager secrets</li>
-          <li><kbd>⇧⌘C</kbd> copies a secret without recording it</li>
-          <li>Survives a restart</li>
-          <li>Nothing you copy leaves your Mac</li>
+          <li><span lang="en">Text, images and files</span><span lang="vi">Văn bản, hình ảnh và tệp</span></li>
+          <li><span lang="en">Your own limits and hotkey</span><span lang="vi">Giới hạn và phím tắt do bạn đặt</span></li>
+          <li><span lang="en">Paste without formatting</span><span lang="vi">Dán không kèm định dạng</span></li>
+          <li><span lang="en">Skips password-manager secrets</span><span lang="vi">Bỏ qua bí mật từ trình quản lý mật khẩu</span></li>
+          <li><span lang="en"><kbd>⇧⌘C</kbd> copies a secret without recording it</span><span lang="vi"><kbd>⇧⌘C</kbd> sao chép một bí mật mà không ghi lại</span></li>
+          <li><span lang="en">Survives a restart</span><span lang="vi">Vẫn còn sau khi khởi động lại</span></li>
+          <li><span lang="en">Nothing you copy leaves your Mac</span><span lang="vi">Những gì bạn sao chép không rời khỏi máy Mac</span></li>
         </ul>
       </div>
-      <img class="frame tall cutout" src="../assets/vassago-panel.png" alt="The Vassago panel: history limits, clipboard clearing, hotkey presets and the history list" width="840" height="1514">
+      <img class="frame tall cutout" src="../assets/vassago-panel.png" alt="The Vassago panel: history limits, clipboard clearing, hotkey presets and the history list" data-vi="Bảng Vassago: giới hạn lịch sử, xóa clipboard, các phím tắt có sẵn và danh sách lịch sử" width="840" height="1514">
       <div class="hero-install">
         <div class="install-cta">
-          <div class="tabs" role="tablist" aria-label="How to install">
-            <button type="button" role="tab" id="tab-terminal" aria-controls="pane-terminal" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Install in one line</button>
-            <button type="button" role="tab" id="tab-install" aria-controls="install" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download the .dmg</button>
+          <div class="tabs" role="tablist" aria-label="How to install" data-vi="Cách cài đặt">
+            <button type="button" role="tab" id="tab-terminal" aria-controls="pane-terminal" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Install in one line</span><span lang="vi">Cài đặt bằng một dòng lệnh</span></button>
+            <button type="button" role="tab" id="tab-install" aria-controls="install" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Download the .dmg</span><span lang="vi">Tải tệp .dmg</span></button>
           </div>
           <div class="install-pane" role="tabpanel" id="pane-terminal" aria-labelledby="tab-terminal">
-            <div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s vassago</code><button class="copy primary" type="button">Copy</button></div>
-            <p class="install-help">Open Terminal (⌘Space, type Terminal), paste and press Return. It downloads, checks and opens Vassago, with no warning to click through. <a class="read-script" href="https://github.com/quyennguyenvu/lemegeton/blob/main/install.sh" data-src="../install.sh">Read the script</a></p>
+            <div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s vassago</code><button class="copy primary" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div>
+            <p class="install-help">
+              <span lang="en">Open Terminal (⌘Space, type Terminal), paste and press Return. It downloads, checks and opens Vassago, with no warning to click through.</span>
+              <span lang="vi">Mở Terminal (⌘Space, gõ Terminal), dán rồi nhấn Return. Lệnh này tải về, kiểm tra và mở Vassago, không có cảnh báo nào phải bấm qua.</span>
+              <a class="read-script" href="https://github.com/quyennguyenvu/lemegeton/blob/main/install.sh" data-src="../install.sh"><span lang="en">Read the script</span><span lang="vi">Đọc tập lệnh</span></a>
+            </p>
           </div>
           <div class="install-pane" role="tabpanel" id="install" aria-labelledby="tab-install">
-            <p>The apps aren't notarized by Apple yet, so a downloaded copy needs one extra step before it opens. Do both:</p>
+            <p>
+              <span lang="en">The apps aren't notarized by Apple yet, so a downloaded copy needs one extra step before it opens. Do both:</span>
+              <span lang="vi">Các ứng dụng chưa được Apple công chứng (notarize), nên bản tải về cần thêm một bước mới mở được. Hãy làm cả hai bước:</span>
+            </p>
             <ol class="steps big-steps">
-              <li><strong>Download and install.</strong>
-                <p class="actions"><a class="btn ghost" data-repo="vassago" data-asset="mac" href="https://github.com/quyennguyenvu/vassago/releases/latest">Download for Mac</a></p>
-                <p>Open the <code>.dmg</code> and drag Vassago onto Applications.</p>
+              <li><strong><span lang="en">Download and install.</span><span lang="vi">Tải về và cài đặt.</span></strong>
+                <p class="actions"><a class="btn ghost" data-repo="vassago" data-asset="mac" href="https://github.com/quyennguyenvu/vassago/releases/latest"><span lang="en">Download for Mac</span><span lang="vi">Tải về cho Mac</span></a></p>
+                <p>
+                  <span lang="en">Open the <code>.dmg</code> and drag Vassago onto Applications.</span>
+                  <span lang="vi">Mở tệp <code>.dmg</code> và kéo Vassago vào thư mục Ứng dụng (Applications).</span>
+                </p>
               </li>
-              <li><strong>Allow it once.</strong> Open Vassago. macOS says it was "Not Opened": click <strong>Done</strong>, not Move to Trash. Then either:
+              <li>
+                <span lang="en"><strong>Allow it once.</strong> Open Vassago. macOS says it was "Not Opened": click <strong>Done</strong>, not Move to Trash. Then either:</span>
+                <span lang="vi"><strong>Cho phép một lần.</strong> Mở Vassago. macOS báo ứng dụng "chưa được mở" (Not Opened): bấm <strong>Xong</strong> (Done), đừng bấm Chuyển vào Thùng rác (Move to Trash). Sau đó làm một trong hai cách:</span>
                 <ul class="either">
-                  <li>open System Settings → Privacy &amp; Security, scroll to Security, click <strong>Open Anyway</strong>, then <strong>Open</strong>; or</li>
-                  <li>paste this into Terminal:
-                  <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Vassago.app</code><button class="copy" type="button">Copy</button></div></li>
+                  <li>
+                    <span lang="en">open System Settings → Privacy &amp; Security, scroll to Security, click <strong>Open Anyway</strong>, then <strong>Open</strong>; or</span>
+                    <span lang="vi">mở Cài đặt hệ thống (System Settings) → Quyền riêng tư &amp; Bảo mật (Privacy &amp; Security), cuộn xuống mục Bảo mật (Security), bấm <strong>Vẫn mở</strong> (Open Anyway), rồi <strong>Mở</strong> (Open); hoặc</span>
+                  </li>
+                  <li><span lang="en">paste this into Terminal:</span><span lang="vi">dán dòng này vào Terminal:</span>
+                  <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Vassago.app</code><button class="copy" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div></li>
                 </ul>
               </li>
             </ol>
           </div>
           <div class="install-after">
-            <p><strong>Then, either way:</strong> Turn Vassago on under System Settings → Privacy &amp; Security → Accessibility. Its panel has a button that takes you there.</p>
-            <p class="muted">Found a bug or have an idea? Copy the report from Vassago's Diagnostics and <a href="https://github.com/quyennguyenvu/vassago/issues">tell me on GitHub</a>.</p>
+            <p>
+              <span lang="en"><strong>Then, either way:</strong> Turn Vassago on under System Settings → Privacy &amp; Security → Accessibility. Its panel has a button that takes you there.</span>
+              <span lang="vi"><strong>Sau đó, dù cài theo cách nào:</strong> Bật Vassago trong Cài đặt hệ thống (System Settings) → Quyền riêng tư &amp; Bảo mật (Privacy &amp; Security) → Trợ năng (Accessibility). Bảng Vassago có một nút đưa bạn đến đó.</span>
+            </p>
+            <p class="muted"><span lang="en">Found a bug or have an idea? Copy the report from Vassago's Diagnostics and</span><span lang="vi">Gặp lỗi hoặc có ý tưởng? Sao chép báo cáo trong mục Diagnostics của Vassago rồi</span> <a href="https://github.com/quyennguyenvu/vassago/issues"><span lang="en">tell me on GitHub</span><span lang="vi">báo cho tôi trên GitHub</span></a>.</p>
           </div>
         </div>
-        <p class="meta"><span data-version="vassago">Latest release</span> · Free · macOS 13+ · Apple Silicon and Intel</p>
+        <p class="meta"><span data-version="vassago"><span lang="en">Latest release</span><span lang="vi">Bản mới nhất</span></span><span lang="en"> · Free · macOS 13+ · Apple Silicon and Intel</span><span lang="vi"> · Miễn phí · macOS 13+ · Apple Silicon và Intel</span></p>
       </div>
     </header>
 
-    <section class="bento" aria-label="Features">
+    <section class="bento" aria-label="Features" data-vi="Tính năng">
       <article class="tile c6">
         <div class="tile-text">
-          <h2>Copy many, then paste many</h2>
-          <p>Copy a run of things, then paste each one with <kbd>⌃⌘V</kbd> and its digit. The list opens at the pointer and never takes your cursor.</p>
+          <h2><span lang="en">Copy many, then paste many</span><span lang="vi">Sao chép nhiều, rồi dán nhiều</span></h2>
+          <p>
+            <span lang="en">Copy a run of things, then paste each one with <kbd>⌃⌘V</kbd> and its digit. The list opens at the pointer and never takes your cursor.</span>
+            <span lang="vi">Sao chép liền một loạt, rồi dán từng thứ bằng <kbd>⌃⌘V</kbd> và chữ số của nó. Danh sách mở ngay tại con trỏ chuột và không bao giờ lấy mất con trỏ nhập của bạn.</span>
+          </p>
         </div>
-        <div class="tile-shot"><img class="frame cutout" src="../assets/vassago-list.png" alt="Vassago's clipboard list at the pointer: order codes, a screenshot, a PDF and text clips, each numbered for a one-key paste" width="646" height="622" loading="lazy"></div>
+        <div class="tile-shot"><img class="frame cutout" src="../assets/vassago-list.png" alt="Vassago's clipboard list at the pointer: order codes, a screenshot, a PDF and text clips, each numbered for a one-key paste" data-vi="Danh sách clipboard của Vassago tại con trỏ chuột: mã đơn hàng, một ảnh chụp màn hình, một tệp PDF và các đoạn văn bản, mỗi mục được đánh số để dán bằng một phím" width="646" height="622" loading="lazy"></div>
       </article>
       <article class="tile c6">
         <div class="tile-text">
-          <h2>Paste the next clip</h2>
-          <p>Keep <kbd>⌃⌘</kbd> held and tap <kbd>V</kbd> twice: the clip you copied after the last one pastes. A tick marks where you are.</p>
+          <h2><span lang="en">Paste the next clip</span><span lang="vi">Dán mục kế tiếp</span></h2>
+          <p>
+            <span lang="en">Keep <kbd>⌃⌘</kbd> held and tap <kbd>V</kbd> twice: the clip you copied after the last one pastes. A tick marks where you are.</span>
+            <span lang="vi">Giữ <kbd>⌃⌘</kbd> và gõ <kbd>V</kbd> hai lần: mục bạn đã sao chép ngay sau mục vừa dán sẽ được dán. Một dấu tích đánh dấu vị trí của bạn.</span>
+          </p>
         </div>
-        <div class="tile-shot"><img class="frame cutout" src="../assets/vassago-paste-next.png" alt="The list after pasting clip 3 and then the next one: a tick marks ORD-58213, the clip pasted last" width="674" height="622" loading="lazy"></div>
+        <div class="tile-shot"><img class="frame cutout" src="../assets/vassago-paste-next.png" alt="The list after pasting clip 3 and then the next one: a tick marks ORD-58213, the clip pasted last" data-vi="Danh sách sau khi dán mục 3 rồi mục kế tiếp: một dấu tích đánh dấu ORD-58213, mục được dán sau cùng" width="674" height="622" loading="lazy"></div>
       </article>
       <article class="tile c12">
         <div class="tile-text">
-          <h2>Find it without the accents</h2>
-          <p>Press <kbd>/</kbd> and type. <code>don hang</code> finds <code>Đơn hàng</code>.</p>
+          <h2><span lang="en">Find it without the accents</span><span lang="vi">Tìm không cần gõ dấu</span></h2>
+          <p>
+            <span lang="en">Press <kbd>/</kbd> and type. <code>don hang</code> finds <code>Đơn hàng</code>.</span>
+            <span lang="vi">Nhấn <kbd>/</kbd> rồi gõ. <code>don hang</code> tìm ra <code>Đơn hàng</code>.</span>
+          </p>
         </div>
-        <div class="tile-shot"><img class="frame cutout" src="../assets/vassago-list-search.png" alt="The list after typing don hang, narrowed to the one clip that starts with Đơn hàng" width="672" height="134" loading="lazy"></div>
+        <div class="tile-shot"><img class="frame cutout" src="../assets/vassago-list-search.png" alt="The list after typing don hang, narrowed to the one clip that starts with Đơn hàng" data-vi="Danh sách sau khi gõ don hang, thu hẹp còn một mục bắt đầu bằng Đơn hàng" width="672" height="134" loading="lazy"></div>
       </article>
       <article class="tile c12 side">
         <div class="tile-text">
-          <h2>Copy a secret without recording it</h2>
-          <p>Press <kbd>⇧⌘C</kbd> in place of <kbd>⌘C</kbd> for a password on a page or a token in a terminal. It pastes as usual, but never enters the history or touches the disk. A crossed-out eye in the menu bar says so.</p>
+          <h2><span lang="en">Copy a secret without recording it</span><span lang="vi">Sao chép một bí mật mà không ghi lại</span></h2>
+          <p>
+            <span lang="en">Press <kbd>⇧⌘C</kbd> in place of <kbd>⌘C</kbd> for a password on a page or a token in a terminal. It pastes as usual, but never enters the history or touches the disk. A crossed-out eye in the menu bar says so.</span>
+            <span lang="vi">Nhấn <kbd>⇧⌘C</kbd> thay cho <kbd>⌘C</kbd> với mật khẩu trên một trang hay token trong terminal. Nó vẫn dán như thường, nhưng không bao giờ vào lịch sử hay chạm đến ổ đĩa. Một con mắt gạch chéo trên thanh menu cho bạn biết điều đó.</span>
+          </p>
         </div>
-        <div class="tile-shot"><img class="frame" src="../assets/vassago-copy-private.png" alt="The menu bar during a private copy: Vassago's item shows a crossed-out eye" width="320" height="48" loading="lazy"></div>
+        <div class="tile-shot"><img class="frame" src="../assets/vassago-copy-private.png" alt="The menu bar during a private copy: Vassago's item shows a crossed-out eye" data-vi="Thanh menu trong lúc sao chép riêng tư: mục của Vassago hiện một con mắt gạch chéo" width="320" height="48" loading="lazy"></div>
       </article>
       <article class="tile c5">
         <div class="tile-text">
-          <h2>It tells you why</h2>
-          <p>A yellow sign on the menu bar means a permission is missing. The list says which, and takes you to it.</p>
+          <h2><span lang="en">It tells you why</span><span lang="vi">Nó cho bạn biết vì sao</span></h2>
+          <p>
+            <span lang="en">A yellow sign on the menu bar means a permission is missing. The list says which, and takes you to it.</span>
+            <span lang="vi">Một dấu vàng trên thanh menu nghĩa là đang thiếu một quyền. Danh sách cho biết quyền nào, và đưa bạn đến đó.</span>
+          </p>
         </div>
-        <div class="tile-shot"><img class="frame cutout" src="../assets/vassago-warning.png" alt="The list with Accessibility missing: its first row, Grant Accessibility to paste directly, takes you to the setting" width="610" height="622" loading="lazy"></div>
+        <div class="tile-shot"><img class="frame cutout" src="../assets/vassago-warning.png" alt="The list with Accessibility missing: its first row, Grant Accessibility to paste directly, takes you to the setting" data-vi="Danh sách khi thiếu quyền Trợ năng: hàng đầu tiên, Grant Accessibility to paste directly, đưa bạn đến phần cài đặt" width="610" height="622" loading="lazy"></div>
       </article>
       <article class="tile c7 side high">
         <div class="tile-text">
-          <h2>A report you can read</h2>
-          <p>One page shows what Vassago did and what is true right now. It never holds anything you copied.</p>
+          <h2><span lang="en">A report you can read</span><span lang="vi">Một bản báo cáo đọc hiểu được</span></h2>
+          <p>
+            <span lang="en">One page shows what Vassago did and what is true right now. It never holds anything you copied.</span>
+            <span lang="vi">Một trang cho thấy Vassago đã làm gì và hiện trạng ra sao. Nó không bao giờ chứa thứ bạn đã sao chép.</span>
+          </p>
         </div>
-        <div class="tile-shot"><img class="frame cutout" src="../assets/vassago-diagnostics.png" alt="Vassago's Diagnostics page: permissions, hotkeys and history at a glance, then each copy it recorded, by type and size only" width="840" height="1514" loading="lazy"></div>
+        <div class="tile-shot"><img class="frame cutout" src="../assets/vassago-diagnostics.png" alt="Vassago's Diagnostics page: permissions, hotkeys and history at a glance, then each copy it recorded, by type and size only" data-vi="Trang Diagnostics của Vassago: quyền, phím tắt và lịch sử trong một cái nhìn, rồi từng lần sao chép nó đã ghi lại, chỉ theo loại và kích thước" width="840" height="1514" loading="lazy"></div>
       </article>
     </section>
 
     <details class="panel support-card">
-      <summary>Vassago is free. If it earns its place, you can chip in.</summary>
+      <summary><span lang="en">Vassago is free. If it earns its place, you can chip in.</span><span lang="vi">Vassago miễn phí. Nếu nó xứng đáng có chỗ trên máy bạn, bạn có thể góp một chút.</span></summary>
       <div class="support">
-        <img src="../assets/vietqr.png" alt="VietQR code for a bank transfer tip" width="180" height="190" loading="lazy">
-        <p>A tip helps cover the $99/yr Apple Developer ID that removes the first-launch warning. <a href="../#support">Transfer details</a></p>
+        <img src="../assets/vietqr.png" alt="VietQR code for a bank transfer tip" data-vi="Mã VietQR để chuyển khoản ủng hộ" width="180" height="190" loading="lazy">
+        <p><span lang="en">A tip helps cover the $99/yr Apple Developer ID that removes the first-launch warning.</span><span lang="vi">Một khoản ủng hộ giúp trang trải 99 USD/năm cho Apple Developer ID, thứ giúp bỏ cảnh báo ở lần mở đầu tiên.</span> <a href="../#support"><span lang="en">Transfer details</span><span lang="vi">Thông tin chuyển khoản</span></a></p>
       </div>
     </details>
   </main>
 
   <footer>
-    <nav aria-label="More from Lemegeton">
+    <nav aria-label="More from Lemegeton" data-vi="Các ứng dụng khác của Lemegeton">
       <a href="../">Lemegeton</a>
       <a href="../goetia/">Goetia</a>
       <a href="../agares/">Agares</a>
     </nav>
-    The apps send no telemetry, ever. This site counts page views with Cloudflare Web Analytics, without cookies.
+    <span lang="en">The apps send no telemetry, ever. This site counts page views with Cloudflare Web Analytics, without cookies.</span>
+    <span lang="vi">Các ứng dụng không bao giờ gửi dữ liệu sử dụng. Trang này đếm lượt xem bằng Cloudflare Web Analytics, không dùng cookie.</span>
   </footer>
 </div>
 </body>

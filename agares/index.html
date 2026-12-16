@@ -14,128 +14,169 @@
 </head>
 <body>
 <div class="wrap">
-  <nav class="nav" aria-label="Site">
+  <nav class="nav" aria-label="Site" data-vi="Trang web">
     <a class="home" href="../"><img src="../assets/lemegeton-icon.svg" alt="" width="28" height="28">Lemegeton</a>
     <a href="../goetia/">Goetia</a>
     <a href="./" aria-current="page">Agares</a>
     <a href="../vassago/">Vassago</a>
-    <a class="quiet" href="../#support">Support</a>
-    <button class="theme-toggle" type="button" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <a class="quiet" href="../#support"><span lang="en">Support</span><span lang="vi">Ủng hộ</span></a>
+    <button class="lang-toggle" type="button" aria-label="English / Tiếng Việt"><span lang="en">VI</span><span lang="vi">EN</span></button>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" data-vi="Bật hoặc tắt giao diện tối"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   </nav>
 
   <main>
     <header class="app-hero" id="download">
       <div>
         <h1><img class="app-icon" src="../assets/agares-icon.svg" alt="" width="64" height="64">Agares</h1>
-        <p class="pitch">Vietnamese Telex for macOS, with no underline.</p>
+        <p class="pitch"><span lang="en">Vietnamese Telex for macOS, with no underline.</span><span lang="vi">Gõ tiếng Việt kiểu Telex trên macOS, không gạch chân.</span></p>
         <ul class="points">
-          <li>Works in every app</li>
-          <li>Telex keys listed in the panel</li>
-          <li>Clean in Spotlight and address bars</li>
-          <li>Mode shown on screen as you switch, optional sound</li>
-          <li>Launch at login</li>
-          <li>No third-party code</li>
-          <li>Nothing you type leaves your Mac</li>
+          <li><span lang="en">Works in every app</span><span lang="vi">Dùng được trong mọi ứng dụng</span></li>
+          <li><span lang="en">Telex keys listed in the panel</span><span lang="vi">Các phím Telex có sẵn ngay trong bảng Agares</span></li>
+          <li><span lang="en">Clean in Spotlight and address bars</span><span lang="vi">Gõ sạch trong Spotlight và thanh địa chỉ</span></li>
+          <li><span lang="en">Mode shown on screen as you switch, optional sound</span><span lang="vi">Chế độ hiện trên màn hình khi bạn chuyển, có thể kèm âm thanh</span></li>
+          <li><span lang="en">Launch at login</span><span lang="vi">Mở khi đăng nhập</span></li>
+          <li><span lang="en">No third-party code</span><span lang="vi">Không có mã của bên thứ ba</span></li>
+          <li><span lang="en">Nothing you type leaves your Mac</span><span lang="vi">Những gì bạn gõ không rời khỏi máy Mac</span></li>
         </ul>
       </div>
-      <img class="frame tall cutout" src="../assets/agares-panel-on.png" alt="The Agares panel with Vietnamese on: a glowing seal, a try-it field, hotkey presets and options" width="840" height="1490">
+      <img class="frame tall cutout" src="../assets/agares-panel-on.png" alt="The Agares panel with Vietnamese on: a glowing seal, a try-it field, hotkey presets and options" data-vi="Bảng Agares khi đang bật tiếng Việt: một ấn ký phát sáng, ô gõ thử, các phím tắt có sẵn và các tùy chọn" width="840" height="1490">
       <div class="hero-install">
         <div class="install-cta">
-          <div class="tabs" role="tablist" aria-label="How to install">
-            <button type="button" role="tab" id="tab-terminal" aria-controls="pane-terminal" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Install in one line</button>
-            <button type="button" role="tab" id="tab-install" aria-controls="install" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download the .dmg</button>
+          <div class="tabs" role="tablist" aria-label="How to install" data-vi="Cách cài đặt">
+            <button type="button" role="tab" id="tab-terminal" aria-controls="pane-terminal" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Install in one line</span><span lang="vi">Cài đặt bằng một dòng lệnh</span></button>
+            <button type="button" role="tab" id="tab-install" aria-controls="install" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Download the .dmg</span><span lang="vi">Tải tệp .dmg</span></button>
           </div>
           <div class="install-pane" role="tabpanel" id="pane-terminal" aria-labelledby="tab-terminal">
-            <div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s agares</code><button class="copy primary" type="button">Copy</button></div>
-            <p class="install-help">Open Terminal (⌘Space, type Terminal), paste and press Return. It downloads, checks and opens Agares, with no warning to click through. <a class="read-script" href="https://github.com/quyennguyenvu/lemegeton/blob/main/install.sh" data-src="../install.sh">Read the script</a></p>
+            <div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s agares</code><button class="copy primary" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div>
+            <p class="install-help">
+              <span lang="en">Open Terminal (⌘Space, type Terminal), paste and press Return. It downloads, checks and opens Agares, with no warning to click through.</span>
+              <span lang="vi">Mở Terminal (⌘Space, gõ Terminal), dán rồi nhấn Return. Lệnh này tải về, kiểm tra và mở Agares, không có cảnh báo nào phải bấm qua.</span>
+              <a class="read-script" href="https://github.com/quyennguyenvu/lemegeton/blob/main/install.sh" data-src="../install.sh"><span lang="en">Read the script</span><span lang="vi">Đọc tập lệnh</span></a>
+            </p>
           </div>
           <div class="install-pane" role="tabpanel" id="install" aria-labelledby="tab-install">
-            <p>The apps aren't notarized by Apple yet, so a downloaded copy needs one extra step before it opens. Do both:</p>
+            <p>
+              <span lang="en">The apps aren't notarized by Apple yet, so a downloaded copy needs one extra step before it opens. Do both:</span>
+              <span lang="vi">Các ứng dụng chưa được Apple công chứng (notarize), nên bản tải về cần thêm một bước mới mở được. Hãy làm cả hai bước:</span>
+            </p>
             <ol class="steps big-steps">
-              <li><strong>Download and install.</strong>
-                <p class="actions"><a class="btn ghost" data-repo="agares" data-asset="mac" href="https://github.com/quyennguyenvu/agares/releases/latest">Download for Mac</a></p>
-                <p>Open the <code>.dmg</code> and drag Agares onto Applications.</p>
+              <li><strong><span lang="en">Download and install.</span><span lang="vi">Tải về và cài đặt.</span></strong>
+                <p class="actions"><a class="btn ghost" data-repo="agares" data-asset="mac" href="https://github.com/quyennguyenvu/agares/releases/latest"><span lang="en">Download for Mac</span><span lang="vi">Tải về cho Mac</span></a></p>
+                <p>
+                  <span lang="en">Open the <code>.dmg</code> and drag Agares onto Applications.</span>
+                  <span lang="vi">Mở tệp <code>.dmg</code> và kéo Agares vào thư mục Ứng dụng (Applications).</span>
+                </p>
               </li>
-              <li><strong>Allow it once.</strong> Open Agares. macOS says it was "Not Opened": click <strong>Done</strong>, not Move to Trash. Then either:
+              <li>
+                <span lang="en"><strong>Allow it once.</strong> Open Agares. macOS says it was "Not Opened": click <strong>Done</strong>, not Move to Trash. Then either:</span>
+                <span lang="vi"><strong>Cho phép một lần.</strong> Mở Agares. macOS báo ứng dụng "chưa được mở" (Not Opened): bấm <strong>Xong</strong> (Done), đừng bấm Chuyển vào Thùng rác (Move to Trash). Sau đó làm một trong hai cách:</span>
                 <ul class="either">
-                  <li>open System Settings → Privacy &amp; Security, scroll to Security, click <strong>Open Anyway</strong>, then <strong>Open</strong>; or</li>
-                  <li>paste this into Terminal:
-                  <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Agares.app</code><button class="copy" type="button">Copy</button></div></li>
+                  <li>
+                    <span lang="en">open System Settings → Privacy &amp; Security, scroll to Security, click <strong>Open Anyway</strong>, then <strong>Open</strong>; or</span>
+                    <span lang="vi">mở Cài đặt hệ thống (System Settings) → Quyền riêng tư &amp; Bảo mật (Privacy &amp; Security), cuộn xuống mục Bảo mật (Security), bấm <strong>Vẫn mở</strong> (Open Anyway), rồi <strong>Mở</strong> (Open); hoặc</span>
+                  </li>
+                  <li><span lang="en">paste this into Terminal:</span><span lang="vi">dán dòng này vào Terminal:</span>
+                  <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Agares.app</code><button class="copy" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div></li>
                 </ul>
               </li>
             </ol>
           </div>
           <div class="install-after">
-            <p><strong>Then, either way:</strong> Turn Agares on under System Settings → Privacy &amp; Security → Accessibility. Its panel has a button that takes you there.</p>
-            <p>Use one Vietnamese typing tool at a time: quit OpenKey or GoTiengViet, and keep the macOS input source on ABC.</p>
-            <p class="muted">Found a bug or have an idea? Copy the report from Agares' Diagnostics and <a href="https://github.com/quyennguyenvu/agares/issues">tell me on GitHub</a>.</p>
+            <p>
+              <span lang="en"><strong>Then, either way:</strong> Turn Agares on under System Settings → Privacy &amp; Security → Accessibility. Its panel has a button that takes you there.</span>
+              <span lang="vi"><strong>Sau đó, dù cài theo cách nào:</strong> Bật Agares trong Cài đặt hệ thống (System Settings) → Quyền riêng tư &amp; Bảo mật (Privacy &amp; Security) → Trợ năng (Accessibility). Bảng Agares có một nút đưa bạn đến đó.</span>
+            </p>
+            <p>
+              <span lang="en">Use one Vietnamese typing tool at a time: quit OpenKey or GoTiengViet, and keep the macOS input source on ABC.</span>
+              <span lang="vi">Mỗi lúc chỉ dùng một bộ gõ tiếng Việt: thoát OpenKey hoặc GoTiengViet, và để nguồn đầu vào (input source) của macOS ở ABC.</span>
+            </p>
+            <p class="muted"><span lang="en">Found a bug or have an idea? Copy the report from Agares' Diagnostics and</span><span lang="vi">Gặp lỗi hoặc có ý tưởng? Sao chép báo cáo trong mục Diagnostics của Agares rồi</span> <a href="https://github.com/quyennguyenvu/agares/issues"><span lang="en">tell me on GitHub</span><span lang="vi">báo cho tôi trên GitHub</span></a>.</p>
           </div>
         </div>
-        <p class="meta"><span data-version="agares">Latest release</span> · Free · macOS 13+ · Apple Silicon and Intel</p>
+        <p class="meta"><span data-version="agares"><span lang="en">Latest release</span><span lang="vi">Bản mới nhất</span></span><span lang="en"> · Free · macOS 13+ · Apple Silicon and Intel</span><span lang="vi"> · Miễn phí · macOS 13+ · Apple Silicon và Intel</span></p>
       </div>
     </header>
 
-    <section class="bento" aria-label="Features">
+    <section class="bento" aria-label="Features" data-vi="Tính năng">
       <article class="tile c12 side">
         <div class="tile-text">
-          <h2>Nothing to confirm</h2>
-          <p>Every key lands as real text the moment you press it, so search boxes and filters react from the first letter.</p>
+          <h2><span lang="en">Nothing to confirm</span><span lang="vi">Không cần xác nhận</span></h2>
+          <p>
+            <span lang="en">Every key lands as real text the moment you press it, so search boxes and filters react from the first letter.</span>
+            <span lang="vi">Mỗi phím thành chữ thật ngay khi bạn nhấn, nên ô tìm kiếm và bộ lọc phản hồi từ chữ cái đầu tiên.</span>
+          </p>
         </div>
         <div class="tile-shot"><p class="demo"><kbd>tieengs vieejt</kbd> → <strong>tiếng việt</strong></p></div>
       </article>
       <article class="tile c4 high">
         <div class="tile-text">
-          <h2>One hotkey, never by accident</h2>
-          <p>⌃⇧Space switches, or record your own. The new mode shows in the middle of the screen as you switch, and the menu bar keeps <code>V</code> or <code>E</code>, so you always know.</p>
+          <h2><span lang="en">One hotkey, never by accident</span><span lang="vi">Một phím tắt, không bao giờ bấm nhầm</span></h2>
+          <p>
+            <span lang="en">⌃⇧Space switches, or record your own. The new mode shows in the middle of the screen as you switch, and the menu bar keeps <code>V</code> or <code>E</code>, so you always know.</span>
+            <span lang="vi">⌃⇧Space để chuyển, hoặc tự ghi phím tắt của bạn. Chế độ mới hiện giữa màn hình khi bạn chuyển, và thanh menu luôn hiện <code>V</code> hoặc <code>E</code>, nên bạn luôn biết mình đang ở chế độ nào.</span>
+          </p>
         </div>
-        <div class="tile-shot"><img class="frame cutout" src="../assets/agares-panel-off.png" alt="The Agares panel with Vietnamese off" width="840" height="1490" loading="lazy"></div>
+        <div class="tile-shot"><img class="frame cutout" src="../assets/agares-panel-off.png" alt="The Agares panel with Vietnamese off" data-vi="Bảng Agares khi đang tắt tiếng Việt" width="840" height="1490" loading="lazy"></div>
       </article>
       <article class="tile c4 high">
         <div class="tile-text">
-          <h2>Each app keeps its mode</h2>
-          <p>Vietnamese in your chat app, English in your editor. Agares brings each one back, and lists them so you can forget any.</p>
+          <h2><span lang="en">Each app keeps its mode</span><span lang="vi">Mỗi ứng dụng giữ chế độ riêng</span></h2>
+          <p>
+            <span lang="en">Vietnamese in your chat app, English in your editor. Agares brings each one back, and lists them so you can forget any.</span>
+            <span lang="vi">Tiếng Việt trong ứng dụng chat, tiếng Anh trong trình soạn mã. Agares trả lại đúng chế độ cho từng ứng dụng, và liệt kê chúng để bạn có thể cho quên bất kỳ cái nào.</span>
+          </p>
         </div>
-        <div class="tile-shot"><img class="frame cutout" src="../assets/agares-remembered-apps.png" alt="Agares's Remembered apps page: each app with the mode Agares brings back there, V or E, and a Forget button" width="840" height="1444" loading="lazy"></div>
+        <div class="tile-shot"><img class="frame cutout" src="../assets/agares-remembered-apps.png" alt="Agares's Remembered apps page: each app with the mode Agares brings back there, V or E, and a Forget button" data-vi="Trang Remembered apps của Agares: mỗi ứng dụng kèm chế độ mà Agares trả lại ở đó, V hoặc E, và một nút Forget" width="840" height="1444" loading="lazy"></div>
       </article>
       <article class="tile c4 high">
         <div class="tile-text">
-          <h2>A report you can read</h2>
-          <p>What went wrong and what is true right now, as plain text. It never holds a key you typed.</p>
+          <h2><span lang="en">A report you can read</span><span lang="vi">Một bản báo cáo đọc hiểu được</span></h2>
+          <p>
+            <span lang="en">What went wrong and what is true right now, as plain text. It never holds a key you typed.</span>
+            <span lang="vi">Điều gì đã trục trặc và hiện trạng ra sao, dưới dạng văn bản thuần. Báo cáo không bao giờ chứa phím bạn đã gõ.</span>
+          </p>
         </div>
-        <div class="tile-shot"><img class="frame cutout" src="../assets/agares-diagnostics.png" alt="Agares's Diagnostics page: the key hook, Secure Input, input source and other typing tools, then the log" width="840" height="1444" loading="lazy"></div>
+        <div class="tile-shot"><img class="frame cutout" src="../assets/agares-diagnostics.png" alt="Agares's Diagnostics page: the key hook, Secure Input, input source and other typing tools, then the log" data-vi="Trang Diagnostics của Agares: bộ bắt phím, Secure Input, nguồn đầu vào và các bộ gõ khác, rồi đến nhật ký" width="840" height="1444" loading="lazy"></div>
       </article>
       <article class="tile c6 side">
         <div class="tile-text">
-          <h2>It tells you why</h2>
-          <p>A yellow sign on the menu bar letter means Agares cannot type, and the menu takes you to the fix.</p>
+          <h2><span lang="en">It tells you why</span><span lang="vi">Nó cho bạn biết vì sao</span></h2>
+          <p>
+            <span lang="en">A yellow sign on the menu bar letter means Agares cannot type, and the menu takes you to the fix.</span>
+            <span lang="vi">Một dấu vàng trên chữ cái ở thanh menu nghĩa là Agares không gõ được, và menu sẽ đưa bạn đến cách khắc phục.</span>
+          </p>
         </div>
-        <div class="tile-shot"><img class="frame cutout" src="../assets/agares-warning-menu.png" alt="The Agares menu with Accessibility missing: its first item opens the Accessibility settings" width="418" height="370" loading="lazy"></div>
+        <div class="tile-shot"><img class="frame cutout" src="../assets/agares-warning-menu.png" alt="The Agares menu with Accessibility missing: its first item opens the Accessibility settings" data-vi="Menu Agares khi thiếu quyền Trợ năng: mục đầu tiên mở cài đặt Trợ năng" width="418" height="370" loading="lazy"></div>
       </article>
       <article class="tile c6 side">
         <div class="tile-text">
-          <h2>Quiet updates</h2>
-          <p>Checks once a day and shows a dot when a new version is out, and installs it when you click. That check is the only thing Agares sends on its own.</p>
+          <h2><span lang="en">Quiet updates</span><span lang="vi">Cập nhật lặng lẽ</span></h2>
+          <p>
+            <span lang="en">Checks once a day and shows a dot when a new version is out, and installs it when you click. That check is the only thing Agares sends on its own.</span>
+            <span lang="vi">Kiểm tra mỗi ngày một lần và hiện một chấm khi có phiên bản mới, rồi cài đặt khi bạn bấm. Lần kiểm tra đó là thứ duy nhất Agares tự gửi đi.</span>
+          </p>
         </div>
-        <div class="tile-shot"><img class="frame cutout" src="../assets/agares-panel-update.png" alt="The Agares panel when a newer version is available" width="840" height="1424" loading="lazy"></div>
+        <div class="tile-shot"><img class="frame cutout" src="../assets/agares-panel-update.png" alt="The Agares panel when a newer version is available" data-vi="Bảng Agares khi có phiên bản mới hơn" width="840" height="1424" loading="lazy"></div>
       </article>
     </section>
 
     <details class="panel support-card">
-      <summary>Agares is free. If it earns its place, you can chip in.</summary>
+      <summary><span lang="en">Agares is free. If it earns its place, you can chip in.</span><span lang="vi">Agares miễn phí. Nếu nó xứng đáng có chỗ trên máy bạn, bạn có thể góp một chút.</span></summary>
       <div class="support">
-        <img src="../assets/vietqr.png" alt="VietQR code for a bank transfer tip" width="180" height="190" loading="lazy">
-        <p>A tip helps cover the $99/yr Apple Developer ID that removes the first-launch warning. <a href="../#support">Transfer details</a></p>
+        <img src="../assets/vietqr.png" alt="VietQR code for a bank transfer tip" data-vi="Mã VietQR để chuyển khoản ủng hộ" width="180" height="190" loading="lazy">
+        <p><span lang="en">A tip helps cover the $99/yr Apple Developer ID that removes the first-launch warning.</span><span lang="vi">Một khoản ủng hộ giúp trang trải 99 USD/năm cho Apple Developer ID, thứ giúp bỏ cảnh báo ở lần mở đầu tiên.</span> <a href="../#support"><span lang="en">Transfer details</span><span lang="vi">Thông tin chuyển khoản</span></a></p>
       </div>
     </details>
   </main>
 
   <footer>
-    <nav aria-label="More from Lemegeton">
+    <nav aria-label="More from Lemegeton" data-vi="Các ứng dụng khác của Lemegeton">
       <a href="../">Lemegeton</a>
       <a href="../goetia/">Goetia</a>
       <a href="../vassago/">Vassago</a>
     </nav>
-    The apps send no telemetry, ever. This site counts page views with Cloudflare Web Analytics, without cookies.
+    <span lang="en">The apps send no telemetry, ever. This site counts page views with Cloudflare Web Analytics, without cookies.</span>
+    <span lang="vi">Các ứng dụng không bao giờ gửi dữ liệu sử dụng. Trang này đếm lượt xem bằng Cloudflare Web Analytics, không dùng cookie.</span>
   </footer>
 </div>
 </body>

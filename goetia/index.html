@@ -14,146 +14,190 @@
 </head>
 <body>
 <div class="wrap">
-  <nav class="nav" aria-label="Site">
+  <nav class="nav" aria-label="Site" data-vi="Trang web">
     <a class="home" href="../"><img src="../assets/lemegeton-icon.svg" alt="" width="28" height="28">Lemegeton</a>
     <a href="./" aria-current="page">Goetia</a>
     <a href="../agares/">Agares</a>
     <a href="../vassago/">Vassago</a>
-    <a class="quiet" href="../#support">Support</a>
-    <button class="theme-toggle" type="button" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <a class="quiet" href="../#support"><span lang="en">Support</span><span lang="vi">Ủng hộ</span></a>
+    <button class="lang-toggle" type="button" aria-label="English / Tiếng Việt"><span lang="en">VI</span><span lang="vi">EN</span></button>
+    <button class="theme-toggle" type="button" aria-label="Toggle dark mode" data-vi="Bật hoặc tắt giao diện tối"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
   </nav>
 
   <main>
     <header class="app-hero" id="download">
       <div>
         <h1><img class="app-icon" src="../assets/goetia-icon.svg" alt="" width="64" height="64">Goetia</h1>
-        <p class="pitch">Every chat app in one window, and nothing but the chat.</p>
+        <p class="pitch"><span lang="en">Every chat app in one window, and nothing but the chat.</span><span lang="vi">Mọi ứng dụng chat trong một cửa sổ, và chỉ có chat mà thôi.</span></p>
         <ul class="points">
-          <li>Native notifications</li>
-          <li>Banners stack per chat</li>
-          <li>Banners open the right chat</li>
-          <li>"Continue with Facebook" without the browser</li>
-          <li>Separate login per service</li>
-          <li>Nothing leaves your computer</li>
+          <li><span lang="en">Native notifications</span><span lang="vi">Thông báo gốc của hệ thống</span></li>
+          <li><span lang="en">Banners stack per chat</span><span lang="vi">Thông báo xếp chồng theo từng cuộc trò chuyện</span></li>
+          <li><span lang="en">Banners open the right chat</span><span lang="vi">Bấm thông báo là mở đúng cuộc trò chuyện</span></li>
+          <li><span lang="en">"Continue with Facebook" without the browser</span><span lang="vi">"Tiếp tục với Facebook" mà không cần trình duyệt</span></li>
+          <li><span lang="en">Separate login per service</span><span lang="vi">Đăng nhập riêng cho từng dịch vụ</span></li>
+          <li><span lang="en">Nothing leaves your computer</span><span lang="vi">Không có gì rời khỏi máy bạn</span></li>
         </ul>
       </div>
-      <div class="pair"><img class="frame shot-light" src="../assets/goetia-welcome-light.png" alt="Goetia's Home screen: pinned messages, summoned services and the services still unbound" width="1600" height="980"><img class="frame shot-dark" src="../assets/goetia-welcome-dark.png" alt="Goetia's Home screen: pinned messages, summoned services and the services still unbound" width="1600" height="980" loading="lazy"></div>
+      <div class="pair"><img class="frame shot-light" src="../assets/goetia-welcome-light.png" alt="Goetia's Home screen: pinned messages, summoned services and the services still unbound" data-vi="Màn hình Home của Goetia: tin nhắn đã ghim, các dịch vụ đã triệu hồi và các dịch vụ còn chưa ràng buộc" width="1600" height="980"><img class="frame shot-dark" src="../assets/goetia-welcome-dark.png" alt="Goetia's Home screen: pinned messages, summoned services and the services still unbound" data-vi="Màn hình Home của Goetia: tin nhắn đã ghim, các dịch vụ đã triệu hồi và các dịch vụ còn chưa ràng buộc" width="1600" height="980" loading="lazy"></div>
       <div class="hero-install">
         <div class="install-cta">
-          <div class="tabs" role="tablist" aria-label="How to install">
-            <button type="button" role="tab" id="tab-terminal" aria-controls="pane-terminal" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Install in one line</button>
-            <button type="button" role="tab" id="tab-install" aria-controls="install" aria-selected="false" data-windows-first><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Mac or Windows</button>
+          <div class="tabs" role="tablist" aria-label="How to install" data-vi="Cách cài đặt">
+            <button type="button" role="tab" id="tab-terminal" aria-controls="pane-terminal" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 10l3 2.5L7 15M12.5 15H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Install in one line</span><span lang="vi">Cài đặt bằng một dòng lệnh</span></button>
+            <button type="button" role="tab" id="tab-install" aria-controls="install" aria-selected="false" data-windows-first><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Download for Mac or Windows</span><span lang="vi">Tải về cho Mac hoặc Windows</span></button>
           </div>
           <div class="install-pane" role="tabpanel" id="pane-terminal" aria-labelledby="tab-terminal">
-            <div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s goetia</code><button class="copy primary" type="button">Copy</button></div>
-            <p class="install-help">Open Terminal (⌘Space, type Terminal), paste and press Return. It downloads, checks and opens Goetia, with no warning to click through. Mac only. <a class="read-script" href="https://github.com/quyennguyenvu/lemegeton/blob/main/install.sh" data-src="../install.sh">Read the script</a></p>
+            <div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s goetia</code><button class="copy primary" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div>
+            <p class="install-help">
+              <span lang="en">Open Terminal (⌘Space, type Terminal), paste and press Return. It downloads, checks and opens Goetia, with no warning to click through. Mac only.</span>
+              <span lang="vi">Mở Terminal (⌘Space, gõ Terminal), dán rồi nhấn Return. Lệnh này tải về, kiểm tra và mở Goetia, không có cảnh báo nào phải bấm qua. Chỉ dành cho Mac.</span>
+              <a class="read-script" href="https://github.com/quyennguyenvu/lemegeton/blob/main/install.sh" data-src="../install.sh"><span lang="en">Read the script</span><span lang="vi">Đọc tập lệnh</span></a>
+            </p>
           </div>
           <div class="install-pane" role="tabpanel" id="install" aria-labelledby="tab-install">
             <div class="os-steps">
               <h3>Mac</h3>
-              <p>The apps aren't notarized by Apple yet, so a downloaded copy needs one extra step before it opens. Do both:</p>
+              <p>
+                <span lang="en">The apps aren't notarized by Apple yet, so a downloaded copy needs one extra step before it opens. Do both:</span>
+                <span lang="vi">Các ứng dụng chưa được Apple công chứng (notarize), nên bản tải về cần thêm một bước mới mở được. Hãy làm cả hai bước:</span>
+              </p>
               <ol class="steps big-steps">
-                <li><strong>Download and install.</strong>
+                <li><strong><span lang="en">Download and install.</span><span lang="vi">Tải về và cài đặt.</span></strong>
                   <p class="actions"><a class="btn ghost" data-repo="goetia" data-asset="mac-arm64" href="https://github.com/quyennguyenvu/goetia/releases/latest">Mac · Apple Silicon</a> <a class="btn ghost" data-repo="goetia" data-asset="mac-x64" href="https://github.com/quyennguyenvu/goetia/releases/latest">Mac · Intel</a></p>
-                  <p class="muted">Which Mac? Apple menu → About This Mac. A chip named "Apple M…" means Apple Silicon.</p>
-                  <p>Open the <code>.dmg</code> and drag Goetia onto Applications.</p>
+                  <p class="muted">
+                    <span lang="en">Which Mac? Apple menu → About This Mac. A chip named "Apple M…" means Apple Silicon.</span>
+                    <span lang="vi">Mac nào? Menu Apple → Giới thiệu về máy Mac này (About This Mac). Chip có tên "Apple M…" nghĩa là Apple Silicon.</span>
+                  </p>
+                  <p>
+                    <span lang="en">Open the <code>.dmg</code> and drag Goetia onto Applications.</span>
+                    <span lang="vi">Mở tệp <code>.dmg</code> và kéo Goetia vào thư mục Ứng dụng (Applications).</span>
+                  </p>
                 </li>
-                <li><strong>Allow it once.</strong> Open Goetia. macOS says it was "Not Opened": click <strong>Done</strong>, not Move to Trash. Then either:
+                <li>
+                  <span lang="en"><strong>Allow it once.</strong> Open Goetia. macOS says it was "Not Opened": click <strong>Done</strong>, not Move to Trash. Then either:</span>
+                  <span lang="vi"><strong>Cho phép một lần.</strong> Mở Goetia. macOS báo ứng dụng "chưa được mở" (Not Opened): bấm <strong>Xong</strong> (Done), đừng bấm Chuyển vào Thùng rác (Move to Trash). Sau đó làm một trong hai cách:</span>
                   <ul class="either">
-                    <li>open System Settings → Privacy &amp; Security, scroll to Security, click <strong>Open Anyway</strong>, then <strong>Open</strong>; or</li>
-                    <li>paste this into Terminal:
-                    <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Goetia.app</code><button class="copy" type="button">Copy</button></div></li>
+                    <li>
+                      <span lang="en">open System Settings → Privacy &amp; Security, scroll to Security, click <strong>Open Anyway</strong>, then <strong>Open</strong>; or</span>
+                      <span lang="vi">mở Cài đặt hệ thống (System Settings) → Quyền riêng tư &amp; Bảo mật (Privacy &amp; Security), cuộn xuống mục Bảo mật (Security), bấm <strong>Vẫn mở</strong> (Open Anyway), rồi <strong>Mở</strong> (Open); hoặc</span>
+                    </li>
+                    <li><span lang="en">paste this into Terminal:</span><span lang="vi">dán dòng này vào Terminal:</span>
+                    <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Goetia.app</code><button class="copy" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div></li>
                   </ul>
                 </li>
               </ol>
             </div>
             <div class="os-steps" data-windows-first>
               <h3>Windows</h3>
-              <p class="actions"><a class="btn ghost" data-repo="goetia" data-asset="win" href="https://github.com/quyennguyenvu/goetia/releases/latest">Download for Windows</a></p>
-              <p>Run the installer. If Windows says "Windows protected your PC", click More info, then Run anyway.</p>
+              <p class="actions"><a class="btn ghost" data-repo="goetia" data-asset="win" href="https://github.com/quyennguyenvu/goetia/releases/latest"><span lang="en">Download for Windows</span><span lang="vi">Tải về cho Windows</span></a></p>
+              <p>
+                <span lang="en">Run the installer. If Windows says "Windows protected your PC", click More info, then Run anyway.</span>
+                <span lang="vi">Chạy trình cài đặt. Nếu Windows báo "Windows protected your PC" (Windows đã bảo vệ PC của bạn), bấm More info (Thông tin thêm), rồi Run anyway (Vẫn chạy).</span>
+              </p>
             </div>
           </div>
           <div class="install-after">
-            <p class="muted">Found a bug or have an idea? <a href="https://github.com/quyennguyenvu/goetia/issues">Tell me on GitHub</a>.</p>
+            <p class="muted"><span lang="en">Found a bug or have an idea?</span><span lang="vi">Gặp lỗi hoặc có ý tưởng?</span> <a href="https://github.com/quyennguyenvu/goetia/issues"><span lang="en">Tell me on GitHub</span><span lang="vi">Báo cho tôi trên GitHub</span></a>.</p>
           </div>
         </div>
-        <p class="meta"><span data-version="goetia">Latest release</span> · Free · No account · No telemetry</p>
+        <p class="meta"><span data-version="goetia"><span lang="en">Latest release</span><span lang="vi">Bản mới nhất</span></span><span lang="en"> · Free · No account · No telemetry</span><span lang="vi"> · Miễn phí · Không tài khoản · Không gửi dữ liệu sử dụng</span></p>
       </div>
     </header>
 
-    <ul class="chips" aria-label="Services">
+    <ul class="chips" aria-label="Services" data-vi="Dịch vụ">
       <li>WhatsApp</li><li>Messenger</li><li>Instagram</li><li>Telegram</li><li>Discord</li>
       <li>Slack</li><li>Microsoft Teams</li><li>Zalo</li><li>TikTok</li><li>Shopee</li>
     </ul>
 
-    <section class="bento" aria-label="Features">
+    <section class="bento" aria-label="Features" data-vi="Tính năng">
       <article class="tile c12">
         <div class="tile-text">
-          <h2>Badges that don't lie</h2>
-          <p>Unread counts for every service in one rail. When a site changes, you get a grey dot, never a confident zero.</p>
+          <h2><span lang="en">Badges that don't lie</span><span lang="vi">Huy hiệu không nói dối</span></h2>
+          <p>
+            <span lang="en">Unread counts for every service in one rail. When a site changes, you get a grey dot, never a confident zero.</span>
+            <span lang="vi">Số tin chưa đọc của mọi dịch vụ trên cùng một thanh. Khi một trang thay đổi, bạn thấy một chấm xám, không bao giờ là một con số 0 chắc nịch.</span>
+          </p>
         </div>
-        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-rail-badges-light.png" alt="The service rail with an unread badge on Zalo" width="802" height="88" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-rail-badges-dark.png" alt="The service rail with an unread badge on Zalo" width="802" height="88" loading="lazy"></div></div>
+        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-rail-badges-light.png" alt="The service rail with an unread badge on Zalo" data-vi="Thanh dịch vụ với huy hiệu tin chưa đọc trên Zalo" width="802" height="88" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-rail-badges-dark.png" alt="The service rail with an unread badge on Zalo" data-vi="Thanh dịch vụ với huy hiệu tin chưa đọc trên Zalo" width="802" height="88" loading="lazy"></div></div>
       </article>
       <article class="tile c12">
         <div class="tile-text">
-          <h2>Pin a message, get a todo list</h2>
-          <p>Select any message and press ⌘⇧S. Drag to reprioritise, add a reminder, and click a pin to land back in that conversation.</p>
+          <h2><span lang="en">Pin a message, get a todo list</span><span lang="vi">Ghim một tin nhắn, có ngay danh sách việc cần làm</span></h2>
+          <p>
+            <span lang="en">Select any message and press ⌘⇧S. Drag to reprioritise, add a reminder, and click a pin to land back in that conversation.</span>
+            <span lang="vi">Chọn một tin nhắn bất kỳ rồi nhấn ⌘⇧S. Kéo để xếp lại thứ tự ưu tiên, thêm lời nhắc, và bấm vào một ghim để quay lại đúng cuộc trò chuyện đó.</span>
+          </p>
         </div>
-        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-pins-light.png" alt="The pinboard: four pinned messages from Slack, WhatsApp, Zalo and Discord, the top one in progress" width="1600" height="427" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-pins-dark.png" alt="The pinboard: four pinned messages from Slack, WhatsApp, Zalo and Discord, the top one in progress" width="1600" height="427" loading="lazy"></div></div>
+        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-pins-light.png" alt="The pinboard: four pinned messages from Slack, WhatsApp, Zalo and Discord, the top one in progress" data-vi="Bảng ghim: bốn tin nhắn đã ghim từ Slack, WhatsApp, Zalo và Discord, tin trên cùng đang được xử lý" width="1600" height="427" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-pins-dark.png" alt="The pinboard: four pinned messages from Slack, WhatsApp, Zalo and Discord, the top one in progress" data-vi="Bảng ghim: bốn tin nhắn đã ghim từ Slack, WhatsApp, Zalo và Discord, tin trên cùng đang được xử lý" width="1600" height="427" loading="lazy"></div></div>
       </article>
       <article class="tile c5">
         <div class="tile-text">
-          <h2>⌘K to any conversation</h2>
-          <p>Your recent chats across every service, a few keys away.</p>
+          <h2><span lang="en">⌘K to any conversation</span><span lang="vi">⌘K đến bất kỳ cuộc trò chuyện nào</span></h2>
+          <p>
+            <span lang="en">Your recent chats across every service, a few keys away.</span>
+            <span lang="vi">Các cuộc trò chuyện gần đây trên mọi dịch vụ, chỉ cách vài phím bấm.</span>
+          </p>
         </div>
-        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-quick-switcher-light.png" alt="The quick switcher: recent conversations above the matching services" width="1120" height="940" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-quick-switcher-dark.png" alt="The quick switcher: recent conversations above the matching services" width="1120" height="940" loading="lazy"></div></div>
+        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-quick-switcher-light.png" alt="The quick switcher: recent conversations above the matching services" data-vi="Bộ chuyển nhanh: các cuộc trò chuyện gần đây nằm trên các dịch vụ khớp" width="1120" height="940" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-quick-switcher-dark.png" alt="The quick switcher: recent conversations above the matching services" data-vi="Bộ chuyển nhanh: các cuộc trò chuyện gần đây nằm trên các dịch vụ khớp" width="1120" height="940" loading="lazy"></div></div>
       </article>
       <article class="tile c7">
         <div class="tile-text">
-          <h2>Passkeys with a Touch ID tap</h2>
-          <p>Goetia keeps its own encrypted passkeys, so signing in needs no browser.</p>
+          <h2><span lang="en">Passkeys with a Touch ID tap</span><span lang="vi">Passkey chỉ bằng một chạm Touch ID</span></h2>
+          <p>
+            <span lang="en">Goetia keeps its own encrypted passkeys, so signing in needs no browser.</span>
+            <span lang="vi">Goetia tự lưu các passkey đã mã hóa của riêng mình, nên đăng nhập không cần trình duyệt.</span>
+          </p>
         </div>
-        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-passkeys-light.png" alt="Settings, Passkeys: saved passkeys for three sites" width="1520" height="862" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-passkeys-dark.png" alt="Settings, Passkeys: saved passkeys for three sites" width="1520" height="862" loading="lazy"></div></div>
+        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-passkeys-light.png" alt="Settings, Passkeys: saved passkeys for three sites" data-vi="Settings, Passkeys: các passkey đã lưu cho ba trang web" width="1520" height="862" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-passkeys-dark.png" alt="Settings, Passkeys: saved passkeys for three sites" data-vi="Settings, Passkeys: các passkey đã lưu cho ba trang web" width="1520" height="862" loading="lazy"></div></div>
       </article>
       <article class="tile c7">
         <div class="tile-text">
-          <h2>Quiet hours</h2>
-          <p>Banners and page sounds pause on the nights you pick. Badges keep counting.</p>
+          <h2><span lang="en">Quiet hours</span><span lang="vi">Giờ yên lặng</span></h2>
+          <p>
+            <span lang="en">Banners and page sounds pause on the nights you pick. Badges keep counting.</span>
+            <span lang="vi">Thông báo và âm thanh của trang tạm dừng vào những đêm bạn chọn. Huy hiệu vẫn tiếp tục đếm.</span>
+          </p>
         </div>
-        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-notifications-light.png" alt="Settings, Notifications: mute all, the notification sound, and quiet hours from 22:00 to 07:00 on weekdays" width="1520" height="862" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-notifications-dark.png" alt="Settings, Notifications: mute all, the notification sound, and quiet hours from 22:00 to 07:00 on weekdays" width="1520" height="862" loading="lazy"></div></div>
+        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-notifications-light.png" alt="Settings, Notifications: mute all, the notification sound, and quiet hours from 22:00 to 07:00 on weekdays" data-vi="Settings, Notifications: tắt tiếng tất cả, âm thanh thông báo, và giờ yên lặng từ 22:00 đến 07:00 các ngày trong tuần" width="1520" height="862" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-notifications-dark.png" alt="Settings, Notifications: mute all, the notification sound, and quiet hours from 22:00 to 07:00 on weekdays" data-vi="Settings, Notifications: tắt tiếng tất cả, âm thanh thông báo, và giờ yên lặng từ 22:00 đến 07:00 các ngày trong tuần" width="1520" height="862" loading="lazy"></div></div>
       </article>
       <article class="tile c5">
         <div class="tile-text">
-          <h2>Lock it</h2>
-          <p>Set a passcode and Goetia opens behind it, or Touch ID, at launch and whenever you press <kbd>⌘⇧L</kbd>. While locked, banners only say which service they came from.</p>
+          <h2><span lang="en">Lock it</span><span lang="vi">Khóa lại</span></h2>
+          <p>
+            <span lang="en">Set a passcode and Goetia opens behind it, or Touch ID, at launch and whenever you press <kbd>⌘⇧L</kbd>. While locked, banners only say which service they came from.</span>
+            <span lang="vi">Đặt mật mã và Goetia sẽ mở sau lớp khóa đó, hoặc sau Touch ID, khi khởi chạy và mỗi khi bạn nhấn <kbd>⌘⇧L</kbd>. Khi đang khóa, thông báo chỉ cho biết nó đến từ dịch vụ nào.</span>
+          </p>
         </div>
-        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-lock-light.png" alt="The lock screen: Goetia is locked, with a passcode field and an Unlock button" width="880" height="836" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-lock-dark.png" alt="The lock screen: Goetia is locked, with a passcode field and an Unlock button" width="880" height="836" loading="lazy"></div></div>
+        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-lock-light.png" alt="The lock screen: Goetia is locked, with a passcode field and an Unlock button" data-vi="Màn hình khóa: Goetia đang khóa, có ô nhập mật mã và nút Unlock" width="880" height="836" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-lock-dark.png" alt="The lock screen: Goetia is locked, with a passcode field and an Unlock button" data-vi="Màn hình khóa: Goetia đang khóa, có ô nhập mật mã và nút Unlock" width="880" height="836" loading="lazy"></div></div>
       </article>
       <article class="tile c12 side">
         <div class="tile-text">
-          <h2>Light Sleep</h2>
-          <p>Idle chats sleep, then wake for a moment to catch new messages. Nine chats without nine browsers' worth of memory.</p>
+          <h2><span lang="en">Light Sleep</span><span lang="vi">Ngủ nhẹ (Light Sleep)</span></h2>
+          <p>
+            <span lang="en">Idle chats sleep, then wake for a moment to catch new messages. Nine chats without nine browsers' worth of memory.</span>
+            <span lang="vi">Các cuộc trò chuyện không dùng đến sẽ ngủ, rồi thức dậy chốc lát để đón tin nhắn mới. Chín ứng dụng chat mà không tốn bộ nhớ bằng chín trình duyệt.</span>
+          </p>
         </div>
-        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-waking-light.png" alt="A sleeping service waking up" width="416" height="482" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-waking-dark.png" alt="A sleeping service waking up" width="416" height="482" loading="lazy"></div></div>
+        <div class="tile-shot"><div class="pair"><img class="frame shot-light" src="../assets/goetia-waking-light.png" alt="A sleeping service waking up" data-vi="Một dịch vụ đang ngủ thức dậy" width="416" height="482" loading="lazy"><img class="frame shot-dark" src="../assets/goetia-waking-dark.png" alt="A sleeping service waking up" data-vi="Một dịch vụ đang ngủ thức dậy" width="416" height="482" loading="lazy"></div></div>
       </article>
     </section>
 
     <details class="panel support-card">
-      <summary>Goetia is free. If it earns its place, you can chip in.</summary>
+      <summary><span lang="en">Goetia is free. If it earns its place, you can chip in.</span><span lang="vi">Goetia miễn phí. Nếu nó xứng đáng có chỗ trên máy bạn, bạn có thể góp một chút.</span></summary>
       <div class="support">
-        <img src="../assets/vietqr.png" alt="VietQR code for a bank transfer tip" width="180" height="190" loading="lazy">
-        <p>A tip helps cover the $99/yr Apple Developer ID that removes the first-launch warning. <a href="../#support">Transfer details</a></p>
+        <img src="../assets/vietqr.png" alt="VietQR code for a bank transfer tip" data-vi="Mã VietQR để chuyển khoản ủng hộ" width="180" height="190" loading="lazy">
+        <p><span lang="en">A tip helps cover the $99/yr Apple Developer ID that removes the first-launch warning.</span><span lang="vi">Một khoản ủng hộ giúp trang trải 99 USD/năm cho Apple Developer ID, thứ giúp bỏ cảnh báo ở lần mở đầu tiên.</span> <a href="../#support"><span lang="en">Transfer details</span><span lang="vi">Thông tin chuyển khoản</span></a></p>
       </div>
     </details>
   </main>
 
   <footer>
-    <nav aria-label="More from Lemegeton">
+    <nav aria-label="More from Lemegeton" data-vi="Các ứng dụng khác của Lemegeton">
       <a href="../">Lemegeton</a>
       <a href="../agares/">Agares</a>
       <a href="../vassago/">Vassago</a>
     </nav>
-    The apps send no telemetry, ever. This site counts page views with Cloudflare Web Analytics, without cookies.
+    <span lang="en">The apps send no telemetry, ever. This site counts page views with Cloudflare Web Analytics, without cookies.</span>
+    <span lang="vi">Các ứng dụng không bao giờ gửi dữ liệu sử dụng. Trang này đếm lượt xem bằng Cloudflare Web Analytics, không dùng cookie.</span>
   </footer>
 </div>
 </body>

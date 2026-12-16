@@ -9,4 +9,5 @@ jobs:
       - run: sh -n install.sh
       - run: node scripts/test-download.js
       - run: node scripts/test-highlight.js
+      - run: node scripts/test-lang.js
       - run: bash scripts/check-links.sh
