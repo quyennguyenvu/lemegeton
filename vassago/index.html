@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../assets/site.css">
 <script type="module" src="../assets/download.js"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "700383c7f367479b955adfe9d383f1d1"}'></script>
+<script data-goatcounter="https://lemegeton.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -47,7 +48,7 @@
             <button type="button" role="tab" id="tab-install" aria-controls="install" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Download the .dmg</span><span lang="vi">Tải tệp .dmg</span></button>
           </div>
           <div class="install-pane" role="tabpanel" id="pane-terminal" aria-labelledby="tab-terminal">
-            <div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s vassago</code><button class="copy primary" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div>
+            <div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s vassago</code><button data-goatcounter-click="vassago/copy-install" class="copy primary" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div>
             <p class="install-help">
               <span lang="en">Open Terminal (⌘Space, type Terminal), paste and press Return. It downloads, checks and opens Vassago, with no warning to click through.</span>
               <span lang="vi">Mở Terminal (⌘Space, gõ Terminal), dán rồi nhấn Return. Lệnh này tải về, kiểm tra và mở Vassago, không có cảnh báo nào phải bấm qua.</span>
@@ -61,7 +62,7 @@
             </p>
             <ol class="steps big-steps">
               <li><strong><span lang="en">Download and install.</span><span lang="vi">Tải về và cài đặt.</span></strong>
-                <p class="actions"><a class="btn ghost" data-repo="vassago" data-asset="mac" href="https://github.com/quyennguyenvu/vassago/releases/latest"><span lang="en">Download for Mac</span><span lang="vi">Tải về cho Mac</span></a></p>
+                <p class="actions"><a class="btn ghost" data-repo="vassago" data-asset="mac" data-goatcounter-click="vassago/download-mac" href="https://github.com/quyennguyenvu/vassago/releases/latest"><span lang="en">Download for Mac</span><span lang="vi">Tải về cho Mac</span></a></p>
                 <p>
                   <span lang="en">Open the <code>.dmg</code> and drag Vassago onto Applications.</span>
                   <span lang="vi">Mở tệp <code>.dmg</code> và kéo Vassago vào thư mục Ứng dụng (Applications).</span>
@@ -76,7 +77,7 @@
                     <span lang="vi">mở Cài đặt hệ thống (System Settings) → Quyền riêng tư &amp; Bảo mật (Privacy &amp; Security), cuộn xuống mục Bảo mật (Security), bấm <strong>Vẫn mở</strong> (Open Anyway), rồi <strong>Mở</strong> (Open); hoặc</span>
                   </li>
                   <li><span lang="en">paste this into Terminal:</span><span lang="vi">dán dòng này vào Terminal:</span>
-                  <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Vassago.app</code><button class="copy" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div></li>
+                  <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Vassago.app</code><button data-goatcounter-click="vassago/copy-allow" class="copy" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div></li>
                 </ul>
               </li>
             </ol>
@@ -171,8 +172,8 @@
       <a href="../goetia/">Goetia</a>
       <a href="../agares/">Agares</a>
     </nav>
-    <span lang="en">The apps send no telemetry, ever. This site counts page views with Cloudflare Web Analytics, without cookies.</span>
-    <span lang="vi">Các ứng dụng không bao giờ gửi dữ liệu sử dụng. Trang này đếm lượt xem bằng Cloudflare Web Analytics, không dùng cookie.</span>
+    <span lang="en">The apps send no telemetry, ever. This site counts page views and clicks on Copy and Download with Cloudflare Web Analytics and GoatCounter, without cookies.</span>
+    <span lang="vi">Các ứng dụng không bao giờ gửi dữ liệu sử dụng. Trang này đếm lượt xem và lượt bấm Sao chép, Tải về bằng Cloudflare Web Analytics và GoatCounter, không dùng cookie.</span>
   </footer>
 </div>
 </body>

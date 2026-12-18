@@ -38,3 +38,10 @@ GitHub Actions runs the Node tests and the link check on every push (`.github/wo
 ## Publish
 
 Push to `quyennguyenvu/lemegeton`, then enable Pages under Settings → Pages (branch `main`, folder `/`).
+
+## Visitors
+
+- Page views: Cloudflare Web Analytics and GoatCounter (`lemegeton.goatcounter.com`), both on every page and neither using cookies.
+- Clicks: GoatCounter counts every element with `data-goatcounter-click`, named `<app>/<action>`: `copy-install` (the one-line installer), `download-<asset>` (a Download button) and `copy-allow` (the `xattr` line, a sign the download got as far as opening). Tag a new Copy or Download button the same way.
+- Downloads: `bash scripts/downloads.sh` prints each release's installer downloads and `install.sh` runs, from GitHub's counters. These include the apps' own updates and any test installs.
+- Which app draws the most interest: in GoatCounter, compare the views of `/goetia/`, `/agares/` and `/vassago/` and the click events that start with each app's name, then compare those with the TOTAL rows of `downloads.sh`.

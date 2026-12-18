@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../assets/site.css">
 <script type="module" src="../assets/download.js"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "700383c7f367479b955adfe9d383f1d1"}'></script>
+<script data-goatcounter="https://lemegeton.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -46,7 +47,7 @@
             <button type="button" role="tab" id="tab-install" aria-controls="install" aria-selected="false" data-windows-first><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span lang="en">Download for Mac or Windows</span><span lang="vi">Tải về cho Mac hoặc Windows</span></button>
           </div>
           <div class="install-pane" role="tabpanel" id="pane-terminal" aria-labelledby="tab-terminal">
-            <div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s goetia</code><button class="copy primary" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div>
+            <div class="cmd big"><code>curl -fsSL https://lemegeton.app/install.sh | sh -s goetia</code><button data-goatcounter-click="goetia/copy-install" class="copy primary" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div>
             <p class="install-help">
               <span lang="en">Open Terminal (⌘Space, type Terminal), paste and press Return. It downloads, checks and opens Goetia, with no warning to click through. Mac only.</span>
               <span lang="vi">Mở Terminal (⌘Space, gõ Terminal), dán rồi nhấn Return. Lệnh này tải về, kiểm tra và mở Goetia, không có cảnh báo nào phải bấm qua. Chỉ dành cho Mac.</span>
@@ -62,7 +63,7 @@
               </p>
               <ol class="steps big-steps">
                 <li><strong><span lang="en">Download and install.</span><span lang="vi">Tải về và cài đặt.</span></strong>
-                  <p class="actions"><a class="btn ghost" data-repo="goetia" data-asset="mac-arm64" href="https://github.com/quyennguyenvu/goetia/releases/latest">Mac · Apple Silicon</a> <a class="btn ghost" data-repo="goetia" data-asset="mac-x64" href="https://github.com/quyennguyenvu/goetia/releases/latest">Mac · Intel</a></p>
+                  <p class="actions"><a class="btn ghost" data-repo="goetia" data-asset="mac-arm64" data-goatcounter-click="goetia/download-mac-arm64" href="https://github.com/quyennguyenvu/goetia/releases/latest">Mac · Apple Silicon</a> <a class="btn ghost" data-repo="goetia" data-asset="mac-x64" data-goatcounter-click="goetia/download-mac-x64" href="https://github.com/quyennguyenvu/goetia/releases/latest">Mac · Intel</a></p>
                   <p class="muted">
                     <span lang="en">Which Mac? Apple menu → About This Mac. A chip named "Apple M…" means Apple Silicon.</span>
                     <span lang="vi">Mac nào? Menu Apple → Giới thiệu về máy Mac này (About This Mac). Chip có tên "Apple M…" nghĩa là Apple Silicon.</span>
@@ -81,14 +82,14 @@
                       <span lang="vi">mở Cài đặt hệ thống (System Settings) → Quyền riêng tư &amp; Bảo mật (Privacy &amp; Security), cuộn xuống mục Bảo mật (Security), bấm <strong>Vẫn mở</strong> (Open Anyway), rồi <strong>Mở</strong> (Open); hoặc</span>
                     </li>
                     <li><span lang="en">paste this into Terminal:</span><span lang="vi">dán dòng này vào Terminal:</span>
-                    <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Goetia.app</code><button class="copy" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div></li>
+                    <div class="cmd"><code>xattr -dr com.apple.quarantine /Applications/Goetia.app</code><button data-goatcounter-click="goetia/copy-allow" class="copy" type="button"><span lang="en">Copy</span><span lang="vi">Sao chép</span></button></div></li>
                   </ul>
                 </li>
               </ol>
             </div>
             <div class="os-steps" data-windows-first>
               <h3>Windows</h3>
-              <p class="actions"><a class="btn ghost" data-repo="goetia" data-asset="win" href="https://github.com/quyennguyenvu/goetia/releases/latest"><span lang="en">Download for Windows</span><span lang="vi">Tải về cho Windows</span></a></p>
+              <p class="actions"><a class="btn ghost" data-repo="goetia" data-asset="win" data-goatcounter-click="goetia/download-win" href="https://github.com/quyennguyenvu/goetia/releases/latest"><span lang="en">Download for Windows</span><span lang="vi">Tải về cho Windows</span></a></p>
               <p>
                 <span lang="en">Run the installer. If Windows says "Windows protected your PC", click More info, then Run anyway.</span>
                 <span lang="vi">Chạy trình cài đặt. Nếu Windows báo "Windows protected your PC" (Windows đã bảo vệ PC của bạn), bấm More info (Thông tin thêm), rồi Run anyway (Vẫn chạy).</span>
@@ -196,8 +197,8 @@
       <a href="../agares/">Agares</a>
       <a href="../vassago/">Vassago</a>
     </nav>
-    <span lang="en">The apps send no telemetry, ever. This site counts page views with Cloudflare Web Analytics, without cookies.</span>
-    <span lang="vi">Các ứng dụng không bao giờ gửi dữ liệu sử dụng. Trang này đếm lượt xem bằng Cloudflare Web Analytics, không dùng cookie.</span>
+    <span lang="en">The apps send no telemetry, ever. This site counts page views and clicks on Copy and Download with Cloudflare Web Analytics and GoatCounter, without cookies.</span>
+    <span lang="vi">Các ứng dụng không bao giờ gửi dữ liệu sử dụng. Trang này đếm lượt xem và lượt bấm Sao chép, Tải về bằng Cloudflare Web Analytics và GoatCounter, không dùng cookie.</span>
   </footer>
 </div>
 </body>
